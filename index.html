@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CircuitLedger — Budget Circuit Breaker &amp; Client ROI Portal for AI Agents</title>
+  <meta name="description" content="Stop runaway n8n, Make, and Zapier AI agents before they burn your API budget. Track true cost per business outcome and share white-label ROI portals with clients in 5 minutes." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2942'/%3E%3Cpath d='M5 12h7l6-4M20 12h7M7 19h18M7 24h12' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%235EEAD4'/%3E%3Ccircle cx='20' cy='12' r='1.8' fill='%235EEAD4'/%3E%3C/svg%3E" />
+  <style>
+    /* ==========================================================================
+       CircuitLedger — Swiss-Precision Financial Control Design System
+       Pure Vanilla CSS (Zero external CDN dependencies, instant load, RTL-ready)
+       ========================================================================== */
+    :root {
+      --bg-page: #FAFAF8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F3EF;
+      --bg-dark: #111315;
+      --bg-dark-surface: #181B1F;
+      --bg-dark-elevated: #21252B;
+
+      --border-subtle: #E5E5E0;
+      --border-strong: #D1D1C9;
+      --border-dark: #2C313A;
+
+      --text-primary: #14181F;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --text-on-dark: #F4F5F7;
+      --text-on-dark-muted: #9CA3AF;
+
+      --brand-navy: #0F2942;
+      --brand-navy-hover: #173A5C;
+      --brand-navy-soft: #EDF3F8;
+
+      --status-ok: #0F766E;
+      --status-ok-bg: #ECFDF5;
+      --status-ok-border: #A7F3D0;
+
+      --status-warn: #B45309;
+      --status-warn-bg: #FFFBEB;
+      --status-warn-border: #FDE68A;
+
+      --status-danger: #DC2626;
+      --status-danger-bg: #FEF2F2;
+      --status-danger-border: #FECACA;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      --shadow-xs: 0 1px 2px rgba(15, 41, 66, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 41, 66, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 41, 66, 0.08);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    html[dir="rtl"] body {
+      font-family: var(--font-arabic);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Prevent CSS Grid children from causing horizontal overflow */
+    .hero-grid > *,
+    .calc-grid > *,
+    .setup-grid > *,
+    .waitlist-card > *,
+    .evidence-grid > *,
+    .pricing-grid > *,
+    .portal-kpis > *,
+    .kpi-pair > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 248, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--brand-navy);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: var(--brand-navy);
+      border-radius: 7px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-navy);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-navy-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--brand-navy);
+    }
+
+    .btn-danger {
+      background: var(--status-danger);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background: #B91C1C;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-surface);
+      color: var(--brand-navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-lg {
+      padding: 13px 22px;
+      font-size: 15px;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--status-ok);
+      margin-bottom: 10px;
+    }
+
+    html[dir="rtl"] .section-eyebrow {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .section-title {
+      font-size: clamp(25px, 3.2vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin: 0 0 14px;
+      color: var(--brand-navy);
+    }
+
+    html[dir="rtl"] .section-title {
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+
+    .section-lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 0 36px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 60px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero h1 {
+      font-size: clamp(31px, 4.1vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--brand-navy);
+      margin: 0 0 18px;
+    }
+
+    html[dir="rtl"] .hero h1 {
+      letter-spacing: 0;
+      line-height: 1.28;
+    }
+
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      margin: 0 0 28px;
+      max-width: 560px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .compat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .compat-bar strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Interactive Circuit Breaker Simulator Panel (Dark Ops Console) */
+    .console-card {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-dark);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .console-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--bg-dark-surface);
+      border-bottom: 1px solid var(--border-dark);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .console-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-on-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .status-tag.ok {
+      background: rgba(15, 118, 110, 0.22);
+      color: #5EEAD4;
+    }
+
+    .status-tag.warn {
+      background: rgba(217, 119, 6, 0.22);
+      color: #FCD34D;
+    }
+
+    .status-tag.tripped {
+      background: rgba(220, 38, 38, 0.24);
+      color: #FCA5A5;
+    }
+
+    .console-body {
+      padding: 18px;
+    }
+
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr 0.95fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sim-metric {
+      background: var(--bg-dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+      min-width: 0;
+    }
+
+    .sim-metric-label {
+      font-size: 11px;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 4px;
+    }
+
+    .sim-metric-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .sim-metric-val.danger {
+      color: #FCA5A5;
+    }
+
+    .sim-metric-val.ok {
+      color: #5EEAD4;
+    }
+
+    .budget-bar-wrap {
+      margin-bottom: 14px;
+    }
+
+    .budget-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 6px;
+    }
+
+    .budget-bar-track {
+      height: 8px;
+      background: var(--bg-dark-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .budget-bar-fill {
+      height: 100%;
+      width: 14%;
+      background: #14B8A6;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    /* Monospace logs always render LTR cleanly even in Arabic UI */
+    .sim-log {
+      background: #0B0D10;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      height: 162px;
+      overflow-y: auto;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .log-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 5px;
+      color: #CBD5E1;
+    }
+
+    .log-time {
+      color: #64748B;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .log-badge {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .log-ok { color: #5EEAD4; }
+    .log-warn { color: #FCD34D; }
+    .log-err { color: #FCA5A5; font-weight: 600; }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-controls .btn {
+      flex: 1 1 auto;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .btn-dark-sec {
+      background: var(--bg-dark-elevated);
+      color: var(--text-on-dark);
+      border: 1px solid var(--border-dark);
+    }
+
+    .btn-dark-sec:hover {
+      background: #2C323B;
+    }
+
+    .sim-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 118, 110, 0.16);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #CCFBF1;
+      font-size: 12.5px;
+    }
+
+    .sim-banner.visible {
+      display: block;
+    }
+
+    /* Evidence Strip */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .evidence-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .evidence-stat {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--brand-navy);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .evidence-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0 0 8px;
+    }
+
+    .evidence-src {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Calculator Section */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .input-select, .input-text {
+      width: 100%;
+      max-width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+      text-overflow: ellipsis;
+    }
+
+    .input-select:focus, .input-text:focus {
+      outline: 2px solid rgba(15, 41, 66, 0.22);
+      border-color: var(--brand-navy);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--brand-navy);
+      cursor: pointer;
+    }
+
+    .calc-results-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .kpi-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .kpi-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--brand-navy);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .risk-callout {
+      background: var(--status-danger-bg);
+      border: 1px solid var(--status-danger-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .risk-callout-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--status-danger);
+      margin-bottom: 4px;
+    }
+
+    .risk-callout-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--status-danger);
+      margin-bottom: 4px;
+    }
+
+    .risk-callout-desc {
+      font-size: 13px;
+      color: #7F1D1D;
+      margin: 0;
+    }
+
+    .roi-callout {
+      background: var(--status-ok-bg);
+      border: 1px solid var(--status-ok-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Client ROI Portal Preview */
+    .portal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-navy);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .toggle-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .portal-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .portal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .portal-body {
+      padding: 24px;
+    }
+
+    .portal-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+
+    th, td {
+      text-align: start;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: var(--bg-page);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    html[dir="rtl"] th {
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-ok {
+      background: var(--status-ok-bg);
+      color: var(--status-ok);
+    }
+
+    .pill-warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+
+    .portal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: var(--bg-page);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Setup & Security Grid */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .code-panel {
+      background: var(--bg-dark);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .code-panel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--bg-dark-surface);
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    .code-box {
+      color: #E2E8F0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.65;
+      direction: ltr;
+      text-align: left;
+      max-width: 100%;
+    }
+
+    .code-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      background: var(--bg-dark-elevated);
+      color: #E2E8F0;
+      border: 1px solid var(--border-dark);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: #2E3440;
+    }
+
+    .trust-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .trust-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      min-width: 0;
+    }
+
+    .trust-item h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      color: var(--brand-navy);
+    }
+
+    .trust-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      overflow-wrap: break-word;
+    }
+
+    /* Pricing */
+    .pricing-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .price-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .price-card.featured {
+      border-color: var(--brand-navy);
+      box-shadow: var(--shadow-md);
+    }
+
+    .price-tier {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--status-ok);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    html[dir="rtl"] .price-tier {
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .price-amount {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--brand-navy);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .price-period {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0 0 18px;
+    }
+
+    .price-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      flex-grow: 1;
+    }
+
+    .price-features li::before {
+      content: "✓ ";
+      color: var(--status-ok);
+      font-weight: 700;
+    }
+
+    /* Waitlist / Smoke Test Form */
+    .waitlist-card {
+      background: var(--brand-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .waitlist-card h2 {
+      color: #FFFFFF;
+      margin: 0 0 12px;
+      font-size: clamp(23px, 3vw, 32px);
+      line-height: 1.25;
+    }
+
+    .waitlist-card p {
+      color: #CBD5E1;
+      margin: 0 0 16px;
+    }
+
+    .waitlist-form {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      width: 100%;
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .check-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--bg-page);
+    }
+
+    .form-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+    }
+
+    .form-msg.ok {
+      display: block;
+      background: var(--status-ok-bg);
+      color: var(--status-ok);
+      border: 1px solid var(--status-ok-border);
+    }
+
+    .form-msg.err {
+      display: block;
+      background: var(--status-danger-bg);
+      color: var(--status-danger);
+      border: 1px solid var(--status-danger-border);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .calc-grid,
+      .setup-grid,
+      .waitlist-card {
+        grid-template-columns: 1fr;
+      }
+
+      .evidence-grid,
+      .portal-kpis {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      section {
+        padding: 48px 0;
+      }
+
+      .hero {
+        padding: 32px 0 40px;
+      }
+
+      .container {
+        padding: 0 14px;
+      }
+
+      .brand {
+        font-size: 15px;
+        gap: 7px;
+      }
+
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+
+      .header-actions .btn {
+        padding: 7px 10px;
+        font-size: 12.5px;
+      }
+
+      .sim-metrics,
+      .evidence-grid,
+      .portal-kpis,
+      .kpi-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .waitlist-card {
+        padding: 20px 16px;
+      }
+
+      .waitlist-form {
+        padding: 18px 14px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .portal-topbar,
+      .portal-body,
+      .portal-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    @media print {
+      .site-header, .hero, #evidence, #calculator, #setup, #pricing, #waitlist, .site-footer, .portal-toolbar {
+        display: none !important;
+      }
+      #portal {
+        padding: 0 !important;
+      }
+      .portal-frame {
+        box-shadow: none !important;
+        border: 1px solid #CCC !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9h6l5-4" />
+            <path d="M16 9h6" />
+            <circle cx="8" cy="9" r="1.5" fill="currentColor" />
+            <circle cx="16" cy="9" r="1.5" fill="currentColor" />
+            <path d="M4 15h16" />
+            <path d="M4 19h11" />
+          </svg>
+        </span>
+        <span>CircuitLedger</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#calculator" data-i18n="nav_calc">Cost Calculator</a>
+        <a href="#portal" data-i18n="nav_portal">Client Portal</a>
+        <a href="#setup" data-i18n="nav_setup">5-Min Setup</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="lang-toggle" aria-label="Switch Language">العربية</button>
+        <a href="#waitlist" class="btn btn-primary" id="header-cta" data-i18n="nav_cta">Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live Circuit Breaker Demo -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 data-i18n="hero_title">Stop running AI agents blindfolded.</h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            The cross-platform budget circuit breaker, kill-switch, and white-label client ROI ledger for n8n, Make, and Zapier agencies. Connect in 5 minutes with zero code changes.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#waitlist" class="btn btn-primary btn-lg" id="hero-primary-cta" data-i18n="hero_cta_1">Claim Founding Access ($29/mo)</a>
+            <a href="#calculator" class="btn btn-secondary btn-lg" id="hero-calc-cta" data-i18n="hero_cta_2">Calculate Agent Unit Cost</a>
+          </div>
+          <div class="compat-bar">
+            <span data-i18n="compat_label">Works with:</span>
+            <strong>n8n</strong>
+            <strong>Make.com</strong>
+            <strong>Zapier</strong>
+            <strong>OpenAI</strong>
+            <strong>Anthropic</strong>
+            <strong>Gemini</strong>
+            <strong>OpenRouter</strong>
+          </div>
+        </div>
+
+        <!-- Live Interactive Circuit Breaker Console -->
+        <div class="console-card" aria-label="Interactive Circuit Breaker Simulator">
+          <div class="console-header">
+            <div class="console-title">
+              <span data-i18n="sim_title">Live Edge Proxy Simulator</span>
+              <span class="mono ltr-num" style="color:#94A3B8;font-weight:400;">agent: support-triage-prod</span>
+            </div>
+            <span class="status-tag ok" id="sim-status-tag">
+              <span class="status-dot"></span>
+              <span id="sim-status-text" data-i18n="sim_status_ok">Circuit Closed (Active)</span>
+            </span>
+          </div>
+
+          <div class="console-body">
+            <div class="sim-metrics">
+              <div class="sim-metric">
+                <div class="sim-metric-label" data-i18n="sim_m_spend">Hourly Spend / Cap</div>
+                <div class="sim-metric-val mono ltr-num" id="sim-spend">$2.10 <span style="font-size:12px;color:#94A3B8;">/ $15</span></div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-metric-label" data-i18n="sim_m_loops">Identical Hash Loops</div>
+                <div class="sim-metric-val mono ltr-num" id="sim-loops">0 / 5</div>
+              </div>
+              <div class="sim-metric">
+                <div class="sim-metric-label" data-i18n="sim_m_saved">Burn Prevented</div>
+                <div class="sim-metric-val mono ltr-num ok" id="sim-saved">$0.00</div>
+              </div>
+            </div>
+
+            <div class="budget-bar-wrap">
+              <div class="budget-bar-meta">
+                <span data-i18n="sim_bar_label">Hourly Fuse Load</span>
+                <span class="mono ltr-num" id="sim-pct">14%</span>
+              </div>
+              <div class="budget-bar-track">
+                <div class="budget-bar-fill" id="sim-bar"></div>
+              </div>
+            </div>
+
+            <div class="sim-log mono" id="sim-log" role="log" aria-live="polite"></div>
+
+            <div class="sim-controls">
+              <button type="button" class="btn btn-primary" id="btn-sim-loop" data-i18n="sim_btn_loop">Simulate 3:00 AM Loop</button>
+              <button type="button" class="btn btn-danger" id="btn-sim-kill" data-i18n="sim_btn_kill">Emergency Kill-Switch</button>
+              <button type="button" class="btn btn-dark-sec" id="btn-sim-reset" data-i18n="sim_btn_reset">Reset</button>
+            </div>
+
+            <div class="sim-banner" id="sim-banner"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified 2026-2027 Market Evidence -->
+    <section id="evidence" class="section-alt">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="ev_eyebrow">Why teams are switching in 2027</div>
+        <h2 class="section-title" data-i18n="ev_title">The demo impressed. Production exposed the billing &amp; trust gap.</h2>
+        <p class="section-lead" data-i18n="ev_lead">
+          Native provider caps shut down your entire account at once, and spreadsheets only tell you an agent burned $400 after the invoice arrives.
+        </p>
+
+        <div class="evidence-grid">
+          <article class="evidence-card">
+            <div class="evidence-stat mono ltr-num">78%</div>
+            <p class="evidence-text" data-i18n="ev_1">of IT leaders hit unexpected AI or usage-based overage charges over the past year.</p>
+            <div class="evidence-src">Zylo 2026 SaaS Index</div>
+          </article>
+          <article class="evidence-card">
+            <div class="evidence-stat mono ltr-num">61%</div>
+            <p class="evidence-text" data-i18n="ev_2">average month-to-month swing in European business AI bills due to unmonitored loops &amp; retries.</p>
+            <div class="evidence-src">Spendesk 2026 Spend Insights</div>
+          </article>
+          <article class="evidence-card">
+            <div class="evidence-stat mono ltr-num">12%</div>
+            <p class="evidence-text" data-i18n="ev_3">of businesses could actually suspend an AI agent immediately when abuse or errors occurred.</p>
+            <div class="evidence-src">Sumsub Identity Fraud Report 2026–2027</div>
+          </article>
+          <article class="evidence-card">
+            <div class="evidence-stat mono ltr-num">4x</div>
+            <p class="evidence-text" data-i18n="ev_4">surge in small businesses making initial AI purchases entering 2027, driving agency demand.</p>
+            <div class="evidence-src">Mastercard Economic Outlook 2027</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Lead Magnet: 2027 True Cost & Loop-Burn Calculator -->
+    <section id="calculator">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="calc_eyebrow">Free 2027 Unit-Economics Calculator</div>
+        <h2 class="section-title" data-i18n="calc_title">What does one AI agent outcome actually cost across n8n, Make &amp; Zapier?</h2>
+        <p class="section-lead" data-i18n="calc_lead">
+          n8n meters executions, Make meters dynamic credits, Zapier meters action tasks, and LLM providers meter tokens. Normalize them into one true cost per business outcome—and see your worst-case 1-hour loop exposure.
+        </p>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div class="field">
+              <div class="field-header">
+                <label for="calc-platform" data-i18n="calc_l_platform">Automation Platform</label>
+              </div>
+              <select id="calc-platform" class="input-select">
+                <option value="n8n_cloud">n8n Cloud (Execution-based)</option>
+                <option value="n8n_self">n8n Self-Hosted (VPS ~ $12/mo)</option>
+                <option value="make">Make.com (Credit-based)</option>
+                <option value="zapier">Zapier (Task-based)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="calc-model" data-i18n="calc_l_model">Primary LLM Model Tier</label>
+              </div>
+              <select id="calc-model" class="input-select">
+                <option value="frontier">Frontier Reasoning ($5 in / $15 out per 1M)</option>
+                <option value="mid" selected>Balanced Production ($3 in / $12 out per 1M)</option>
+                <option value="fast">Fast / Flash Tier ($0.30 in / $1.20 out per 1M)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="calc-runs" data-i18n="calc_l_runs">Completed Business Outcomes / Month</label>
+                <span class="field-val mono ltr-num" id="val-runs">2,500</span>
+              </div>
+              <input id="calc-runs" type="range" min="200" max="25000" step="100" value="2500" />
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="calc-steps" data-i18n="calc_l_steps">Avg Platform Steps &amp; LLM Calls per Outcome</label>
+                <span class="field-val mono" id="val-steps">6 steps (3 LLM calls)</span>
+              </div>
+              <input id="calc-steps" type="range" min="2" max="20" step="1" value="6" />
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="calc-tokens" data-i18n="calc_l_tokens">Avg Total Tokens per LLM Call</label>
+                <span class="field-val mono" id="val-tokens">3,500 tok</span>
+              </div>
+              <input id="calc-tokens" type="range" min="500" max="20000" step="500" value="3500" />
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label for="calc-minutes" data-i18n="calc_l_mins">Human Minutes Saved per Outcome (at $30/hr)</label>
+                <span class="field-val mono" id="val-minutes">6 min</span>
+              </div>
+              <input id="calc-minutes" type="range" min="1" max="30" step="1" value="6" />
+            </div>
+          </div>
+
+          <div class="calc-results-stack">
+            <div class="kpi-pair">
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="calc_r_total">Estimated Monthly Total</div>
+                <div class="kpi-num mono ltr-num" id="res-total">$0.00</div>
+                <div class="kpi-sub" id="res-breakdown"></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="calc_r_unit">True Cost per Outcome</div>
+                <div class="kpi-num mono ltr-num" id="res-unit">$0.000</div>
+                <div class="kpi-sub" data-i18n="calc_r_unit_sub">Normalized platform + LLM spend</div>
+              </div>
+            </div>
+
+            <div class="roi-callout">
+              <div>
+                <div class="kpi-label" style="color:var(--status-ok);font-weight:700;" data-i18n="calc_r_roi_l">Client Value Delivered / Month</div>
+                <div class="kpi-num mono ltr-num" style="color:var(--status-ok);" id="res-value">$7,500</div>
+              </div>
+              <div style="text-align:end;">
+                <div class="kpi-label" style="color:var(--status-ok);font-weight:700;" data-i18n="calc_r_mult_l">Estimated ROI Multiple</div>
+                <div class="kpi-num mono ltr-num" style="color:var(--status-ok);" id="res-roi">24.0x</div>
+              </div>
+            </div>
+
+            <div class="risk-callout">
+              <div class="risk-callout-title" data-i18n="calc_r_risk_t">Unprotected 1-Hour Infinite Loop Exposure (300 runaway triggers/hr)</div>
+              <div class="risk-callout-num mono" id="res-burn">$0.00 / hr</div>
+              <p class="risk-callout-desc" data-i18n="calc_r_risk_d">
+                Without a per-agent CircuitLedger fuse, a single broken webhook retry loop overnight can wipe out your entire monthly margin.
+              </p>
+            </div>
+
+            <div class="card" style="padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div style="font-size:13.5px;color:var(--text-secondary);" data-i18n="calc_cta_note">
+                Want to monitor this live and cap runaway loops automatically?
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a href="calculator.html" class="btn btn-secondary" data-i18n="calc_full_cmp">Compare All 4 Stacks</a>
+                <a href="#waitlist" class="btn btn-primary" data-i18n="calc_cta_btn">Protect This Agent</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive White-Label Client ROI Portal Preview -->
+    <section id="portal" class="section-alt">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="port_eyebrow">Built to stop agency retainer churn</div>
+        <h2 class="section-title" data-i18n="port_title">Turn invisible automations into a live Client ROI &amp; Audit Portal.</h2>
+        <p class="section-lead" data-i18n="port_lead">
+          Clients don't cancel retainers when they can see every resolved ticket, every dollar saved, and every blocked error under your agency's own brand.
+        </p>
+
+        <div class="portal-toolbar">
+          <div class="tab-group" role="tablist" aria-label="Sample Client Selector">
+            <button type="button" class="tab-btn active" id="tab-client-a" role="tab" aria-selected="true" data-client="atlas">Atlas Real Estate (n8n + OpenAI)</button>
+            <button type="button" class="tab-btn" id="tab-client-b" role="tab" aria-selected="false" data-client="noor">Noor Commerce (Make + Claude)</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <label class="toggle-wrap">
+              <input type="checkbox" id="toggle-whitelabel" checked />
+              <span data-i18n="port_wl">White-Label Agency Brand</span>
+            </label>
+            <button type="button" class="btn btn-secondary" id="btn-export-pdf" data-i18n="port_pdf">Print / Save PDF Report</button>
+          </div>
+        </div>
+
+        <div class="portal-frame">
+          <div class="portal-topbar">
+            <div>
+              <div style="font-size:12px;color:var(--text-muted);" id="portal-brand-label">KINETIC AUTOMATION AGENCY — CLIENT PORTAL</div>
+              <div style="font-size:18px;font-weight:700;color:var(--brand-navy);" id="portal-client-name">Atlas Real Estate Group</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill pill-ok" id="portal-health-badge" data-i18n="port_healthy">All Circuits Healthy</span>
+              <span style="font-size:12.5px;color:var(--text-muted);" id="portal-date-badge">Dec 2026</span>
+            </div>
+          </div>
+
+          <div class="portal-body">
+            <div class="portal-kpis">
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="port_k1">Verified Outcomes</div>
+                <div class="kpi-num mono ltr-num" id="p-outcomes">1,842</div>
+                <div class="kpi-sub" id="p-outcome-type">Qualified Buyer Leads</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="port_k2">All-In Agent Cost</div>
+                <div class="kpi-num mono ltr-num" id="p-cost">$198.40</div>
+                <div class="kpi-sub" id="p-unit"></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="port_k3">Estimated Hours Saved</div>
+                <div class="kpi-num mono" style="color:var(--status-ok);" id="p-hours">153.5 hrs</div>
+                <div class="kpi-sub" id="p-value">~$4,605 labor equivalent</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="port_k4">Incidents Contained</div>
+                <div class="kpi-num mono" id="p-incidents">3 loops</div>
+                <div class="kpi-sub" id="p-saved-burn"></div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_agent">Agent Workflow</th>
+                    <th data-i18n="th_platform">Stack</th>
+                    <th data-i18n="th_outcomes">Outcomes</th>
+                    <th data-i18n="th_cost">Total Cost</th>
+                    <th data-i18n="th_cap">Daily Fuse</th>
+                    <th data-i18n="th_status">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="portal-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="portal-footer">
+            <span id="portal-audit-hash">Audit Chain: SHA-256 verified · 1,845 tamper-evident entries · Zero prompt payloads stored</span>
+            <span id="portal-powered">Powered by CircuitLedger</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Minute Setup & Zero-Payload Trust -->
+    <section id="setup">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="set_eyebrow">No SDK lock-in · Zero prompt storage</div>
+        <h2 class="section-title" data-i18n="set_title">Connect in 5 minutes. Keep 100% ownership of your keys and prompts.</h2>
+        <p class="section-lead" data-i18n="set_lead">
+          Swap one Base URL in your existing n8n, Make, or Zapier node. Our open-source Edge Proxy enforces your budget and loop rules in under 25ms without storing sensitive customer messages.
+        </p>
+
+        <div class="setup-grid">
+          <div class="card">
+            <div class="tab-group" style="margin-bottom:14px;" role="tablist" aria-label="Integration Platform">
+              <button type="button" class="tab-btn active" data-setup="n8n" id="setup-tab-n8n" data-i18n="set_t_n8n">n8n Node</button>
+              <button type="button" class="tab-btn" data-setup="make" id="setup-tab-make" data-i18n="set_t_make">Make.com HTTP</button>
+              <button type="button" class="tab-btn" data-setup="webhook" id="setup-tab-webhook" data-i18n="set_t_wh">Outcome Webhook</button>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-panel-bar">
+                <span class="mono ltr-num" id="setup-filename">n8n-credential-config.txt</span>
+                <button type="button" class="copy-btn" id="btn-copy-code">Copy</button>
+              </div>
+              <div class="code-box mono">
+                <pre id="setup-code"></pre>
+              </div>
+            </div>
+          </div>
+
+          <ul class="trust-list">
+            <li class="trust-item">
+              <h3 data-i18n="tr_1_t">Zero-Payload Privacy by Default</h3>
+              <p data-i18n="tr_1_d">We never store customer prompts or model responses. Only token counts, cost, latency, and a one-way SHA-256 hash (for loop detection) touch the ledger.</p>
+            </li>
+            <li class="trust-item">
+              <h3 data-i18n="tr_2_t">Pass-Through API Keys</h3>
+              <p data-i18n="tr_2_d">Your OpenAI, Anthropic, or Gemini key passes straight through the HTTP header to the provider. It is never written to our database.</p>
+            </li>
+            <li class="trust-item">
+              <h3 data-i18n="tr_3_t">Auditable Open-Source Proxy</h3>
+              <p data-i18n="tr_3_d">The Cloudflare Worker proxy layer is open-source so your security team or enterprise clients can inspect every line of code before connecting.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing (USD / DZD + Monthly / Annual) -->
+    <section id="pricing" class="section-alt">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="pr_eyebrow">Simple, predictable pricing</div>
+        <h2 class="section-title" data-i18n="pr_title">One prevented loop or one retained client pays for the whole year.</h2>
+
+        <div class="pricing-controls">
+          <div class="tab-group" role="group" aria-label="Billing Period">
+            <button type="button" class="tab-btn active" id="bill-monthly" data-billing="monthly" data-i18n="pr_monthly">Monthly</button>
+            <button type="button" class="tab-btn" id="bill-annual" data-billing="annual" data-i18n="pr_annual">Annual (Save 20%)</button>
+          </div>
+          <div class="tab-group" role="group" aria-label="Currency">
+            <button type="button" class="tab-btn active" id="curr-usd" data-currency="USD" data-i18n="pr_curr_usd">USD ($) — Global</button>
+            <button type="button" class="tab-btn" id="curr-dzd" data-currency="DZD" data-i18n="pr_curr_dzd">DZD — Algeria (EDAHABIA / CIB)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier" data-i18n="p1_tier">Solo Builder</div>
+            <div class="price-amount mono" id="price-solo">$29 <span class="price-period">/mo</span></div>
+            <p class="price-desc" data-i18n="p1_desc">For independent n8n/Make consultants managing up to 3 clients.</p>
+            <ul class="price-features">
+              <li data-i18n="p1_f1">Up to 10 AI agents &amp; 3 clients</li>
+              <li data-i18n="p1_f2">100,000 Edge Proxy requests / month</li>
+              <li data-i18n="p1_f3">Hourly/daily budget caps &amp; Loop Guard</li>
+              <li data-i18n="p1_f4">Instant Slack, Telegram &amp; email alerts</li>
+              <li data-i18n="p1_f5">Shareable Client ROI Portal (30-day log)</li>
+            </ul>
+            <a href="#waitlist" class="btn btn-secondary" data-select-plan="solo" data-i18n="pr_cta">Reserve Early Access</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="price-tier" data-i18n="p2_tier">Agency Pro · Most Popular</div>
+            <div class="price-amount mono" id="price-pro">$69 <span class="price-period">/mo</span></div>
+            <p class="price-desc" data-i18n="p2_desc">For AI automation agencies proving ROI across active client retainers.</p>
+            <ul class="price-features">
+              <li data-i18n="p2_f1">Up to 50 AI agents &amp; 15 clients</li>
+              <li data-i18n="p2_f2">500,000 Edge Proxy requests / month</li>
+              <li data-i18n="p2_f3">White-Label Client Portals + Auto PDF reports</li>
+              <li data-i18n="p2_f4">Universal Kill-Switch (Proxy + n8n/Make API)</li>
+              <li data-i18n="p2_f5">90-day SHA-256 tamper-evident audit ledger</li>
+            </ul>
+            <a href="#waitlist" class="btn btn-primary" id="btn-pro-cta" data-select-plan="founding">Lock Founding Rate ($29/mo)</a>
+          </div>
+
+          <div class="price-card">
+            <div class="price-tier" data-i18n="p3_tier">Scale / Ops Team</div>
+            <div class="price-amount mono" id="price-scale">$149 <span class="price-period">/mo</span></div>
+            <p class="price-desc" data-i18n="p3_desc">For larger agencies and SMB ops teams with strict governance needs.</p>
+            <ul class="price-features">
+              <li data-i18n="p3_f1">Up to 200 AI agents &amp; 50 clients</li>
+              <li data-i18n="p3_f2">2,000,000 Edge Proxy requests / month</li>
+              <li data-i18n="p3_f3">Custom portal domain (portal.youragency.com)</li>
+              <li data-i18n="p3_f4">Team RBAC + 12-month audit retention</li>
+              <li data-i18n="p3_f5">Priority onboarding &amp; custom model rates</li>
+            </ul>
+            <a href="#waitlist" class="btn btn-secondary" data-select-plan="founding" data-i18n="pr_cta">Reserve Early Access</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Validation Smoke-Test Waitlist & Founding Access Form -->
+    <section id="waitlist">
+      <div class="container">
+        <div class="waitlist-card">
+          <div>
+            <div class="section-eyebrow" style="color:#5EEAD4;" data-i18n="wl_eyebrow">Founding Cohort · Limited to 25 Teams</div>
+            <h2 data-i18n="wl_title">Lock Agency Pro at $29/mo for life—and shape the v1.0 roadmap.</h2>
+            <p data-i18n="wl_desc">
+              We are currently onboarding 15–20 founding AI automation agencies and ops teams before general release. Join the founding cohort for a 10-minute workflow audit and locked early pricing.
+            </p>
+            <p style="font-size:12.5px;color:#94A3B8;margin:0;" data-i18n="wl_note">
+              Global billing via Lemon Squeezy (Card / PayPal / VAT handled) · Local Algeria billing via Chargily Pay (EDAHABIA / CIB).
+            </p>
+          </div>
+
+          <form class="waitlist-form" id="waitlist-form" novalidate>
+            <div class="field">
+              <label for="wl-email" data-i18n="wl_f_email">Work Email</label>
+              <input type="email" id="wl-email" class="input-text" placeholder="founder@youragency.com" required />
+            </div>
+
+            <div class="field">
+              <label for="wl-role" data-i18n="wl_f_role">Your Role</label>
+              <select id="wl-role" class="input-select">
+                <option value="agency">AI Automation Agency / Consultant</option>
+                <option value="smb_ops">SMB Operations / Tech Lead</option>
+                <option value="indie">Solo Builder / Developer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label data-i18n="wl_f_stack">Platforms You Run in Production</label>
+              <div class="checkbox-row">
+                <label class="check-chip"><input type="checkbox" name="stack" value="n8n" checked /> n8n</label>
+                <label class="check-chip"><input type="checkbox" name="stack" value="Make" /> Make.com</label>
+                <label class="check-chip"><input type="checkbox" name="stack" value="Zapier" /> Zapier</label>
+                <label class="check-chip"><input type="checkbox" name="stack" value="Custom" /> <span data-i18n="stack_custom">Custom API</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="wl-plan" data-i18n="wl_f_plan">Preferred Founding Option</label>
+              <select id="wl-plan" class="input-select">
+                <option value="founding">Founding Agency Pro ($29/mo locked — saves $40/mo)</option>
+                <option value="solo">Solo Builder ($29/mo)</option>
+                <option value="beta">Free Beta + 15-min Discovery Call</option>
+              </select>
+            </div>
+
+            <input type="text" id="wl-gotcha" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn btn-primary" style="width:100%;" id="wl-submit" data-i18n="wl_btn">Request Founding Access</button>
+            <div id="wl-msg" class="form-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>CircuitLedger</strong> · <span data-i18n="ft_tag">Financial &amp; Operational Control Plane for AI Agents</span></div>
+      <div style="font-size:12px;" data-i18n="ft_meta">Zero-Payload Proxy · Pass-Through Keys · Stage A Validation Build</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. Full Bilingual Dictionary (EN / AR) including selects & dynamic UI
+         ===================================================================== */
+      const i18n = {
+        en: {
+          nav_calc: "Cost Calculator",
+          nav_portal: "Client Portal",
+          nav_setup: "5-Min Setup",
+          nav_pricing: "Pricing",
+          nav_cta: "Early Access",
+          hero_title: "Stop running AI agents blindfolded.",
+          hero_sub: "The cross-platform budget circuit breaker, kill-switch, and white-label client ROI ledger for n8n, Make, and Zapier agencies. Connect in 5 minutes with zero code changes.",
+          hero_cta_1: "Claim Founding Access ($29/mo)",
+          hero_cta_2: "Calculate Agent Unit Cost",
+          compat_label: "Works with:",
+          sim_title: "Live Edge Proxy Simulator",
+          sim_status_ok: "Circuit Closed (Active)",
+          sim_status_warn: "80% Budget Warning",
+          sim_status_tripped: "Circuit Tripped (Blocked)",
+          sim_m_spend: "Hourly Spend / Cap",
+          sim_m_loops: "Identical Hash Loops",
+          sim_m_saved: "Burn Prevented",
+          sim_bar_label: "Hourly Fuse Load",
+          sim_btn_loop: "Simulate 3:00 AM Loop",
+          sim_btn_kill: "Emergency Kill-Switch",
+          sim_btn_reset: "Reset",
+          sim_ready: 'Click "Simulate 3:00 AM Loop" to test automatic cutoff.',
+          sim_reset_msg: 'Circuit reset. Click "Simulate 3:00 AM Loop" to test automatic cutoff.',
+          ev_eyebrow: "Why teams are switching in 2027",
+          ev_title: "The demo impressed. Production exposed the billing & trust gap.",
+          ev_lead: "Native provider caps shut down your entire account at once, and spreadsheets only tell you an agent burned $400 after the invoice arrives.",
+          ev_1: "of IT leaders hit unexpected AI or usage-based overage charges over the past year.",
+          ev_2: "average month-to-month swing in European business AI bills due to unmonitored loops & retries.",
+          ev_3: "of businesses could actually suspend an AI agent immediately when abuse or errors occurred.",
+          ev_4: "surge in small businesses making initial AI purchases entering 2027, driving agency demand.",
+          calc_eyebrow: "Free 2027 Unit-Economics Calculator",
+          calc_title: "What does one AI agent outcome actually cost across n8n, Make & Zapier?",
+          calc_lead: "n8n meters executions, Make meters dynamic credits, Zapier meters action tasks, and LLM providers meter tokens. Normalize them into one true cost per business outcome—and see your worst-case 1-hour loop exposure.",
+          calc_l_platform: "Automation Platform",
+          calc_l_model: "Primary LLM Model Tier",
+          calc_l_runs: "Completed Business Outcomes / Month",
+          calc_l_steps: "Avg Platform Steps & LLM Calls per Outcome",
+          calc_l_tokens: "Avg Total Tokens per LLM Call",
+          calc_l_mins: "Human Minutes Saved per Outcome (at $30/hr)",
+          calc_r_total: "Estimated Monthly Total",
+          calc_r_unit: "True Cost per Outcome",
+          calc_r_unit_sub: "Normalized platform + LLM spend",
+          calc_r_roi_l: "Client Value Delivered / Month",
+          calc_r_mult_l: "Estimated ROI Multiple",
+          calc_r_risk_t: "Unprotected 1-Hour Infinite Loop Exposure (300 runaway triggers/hr)",
+          calc_r_risk_d: "Without a per-agent CircuitLedger fuse, a single broken webhook retry loop overnight can wipe out your entire monthly margin.",
+          calc_cta_note: "Want to monitor this live and cap runaway loops automatically?",
+          calc_full_cmp: "Compare All 4 Stacks",
+          calc_cta_btn: "Protect This Agent",
+          port_eyebrow: "Built to stop agency retainer churn",
+          port_title: "Turn invisible automations into a live Client ROI & Audit Portal.",
+          port_lead: "Clients don't cancel retainers when they can see every resolved ticket, every dollar saved, and every blocked error under your agency's own brand.",
+          port_wl: "White-Label Agency Brand",
+          port_pdf: "Print / Save PDF Report",
+          port_healthy: "All Circuits Healthy",
+          port_date: "Dec 2026",
+          port_k1: "Verified Outcomes",
+          port_k2: "All-In Agent Cost",
+          port_k3: "Estimated Hours Saved",
+          port_k4: "Incidents Contained",
+          port_audit: "Audit Chain: SHA-256 verified · 1,845 tamper-evident entries · Zero prompt payloads stored",
+          port_powered: "Powered by CircuitLedger",
+          th_agent: "Agent Workflow",
+          th_platform: "Stack",
+          th_outcomes: "Outcomes",
+          th_cost: "Total Cost",
+          th_cap: "Daily Fuse",
+          th_status: "Status",
+          set_eyebrow: "No SDK lock-in · Zero prompt storage",
+          set_title: "Connect in 5 minutes. Keep 100% ownership of your keys and prompts.",
+          set_lead: "Swap one Base URL in your existing n8n, Make, or Zapier node. Our open-source Edge Proxy enforces your budget and loop rules in under 25ms without storing sensitive customer messages.",
+          set_t_n8n: "n8n Node",
+          set_t_make: "Make.com HTTP",
+          set_t_wh: "Outcome Webhook",
+          copy_idle: "Copy",
+          copy_done: "Copied!",
+          tr_1_t: "Zero-Payload Privacy by Default",
+          tr_1_d: "We never store customer prompts or model responses. Only token counts, cost, latency, and a one-way SHA-256 hash (for loop detection) touch the ledger.",
+          tr_2_t: "Pass-Through API Keys",
+          tr_2_d: "Your OpenAI, Anthropic, or Gemini key passes straight through the HTTP header to the provider. It is never written to our database.",
+          tr_3_t: "Auditable Open-Source Proxy",
+          tr_3_d: "The Cloudflare Worker proxy layer is open-source so your security team or enterprise clients can inspect every line of code before connecting.",
+          pr_eyebrow: "Simple, predictable pricing",
+          pr_title: "One prevented loop or one retained client pays for the whole year.",
+          pr_monthly: "Monthly",
+          pr_annual: "Annual (Save 20%)",
+          pr_curr_usd: "USD ($) — Global",
+          pr_curr_dzd: "DZD — Algeria (EDAHABIA / CIB)",
+          p1_tier: "Solo Builder",
+          p1_desc: "For independent n8n/Make consultants managing up to 3 clients.",
+          p1_f1: "Up to 10 AI agents & 3 clients",
+          p1_f2: "100,000 Edge Proxy requests / month",
+          p1_f3: "Hourly/daily budget caps & Loop Guard",
+          p1_f4: "Instant Slack, Telegram & email alerts",
+          p1_f5: "Shareable Client ROI Portal (30-day log)",
+          p2_tier: "Agency Pro · Most Popular",
+          p2_desc: "For AI automation agencies proving ROI across active client retainers.",
+          p2_f1: "Up to 50 AI agents & 15 clients",
+          p2_f2: "500,000 Edge Proxy requests / month",
+          p2_f3: "White-Label Client Portals + Auto PDF reports",
+          p2_f4: "Universal Kill-Switch (Proxy + n8n/Make API)",
+          p2_f5: "90-day SHA-256 tamper-evident audit ledger",
+          p3_tier: "Scale / Ops Team",
+          p3_desc: "For larger agencies and SMB ops teams with strict governance needs.",
+          p3_f1: "Up to 200 AI agents & 50 clients",
+          p3_f2: "2,000,000 Edge Proxy requests / month",
+          p3_f3: "Custom portal domain (portal.youragency.com)",
+          p3_f4: "Team RBAC + 12-month audit retention",
+          p3_f5: "Priority onboarding & custom model rates",
+          pr_cta: "Reserve Early Access",
+          wl_eyebrow: "Founding Cohort · Limited to 25 Teams",
+          wl_title: "Lock Agency Pro at $29/mo for life—and shape the v1.0 roadmap.",
+          wl_desc: "We are currently onboarding 15–20 founding AI automation agencies and ops teams before general release. Join the founding cohort for a 10-minute workflow audit and locked early pricing.",
+          wl_note: "Global billing via Lemon Squeezy (Card / PayPal / VAT handled) · Local Algeria billing via Chargily Pay (EDAHABIA / CIB).",
+          wl_f_email: "Work Email",
+          wl_f_role: "Your Role",
+          wl_f_stack: "Platforms You Run in Production",
+          stack_custom: "Custom API",
+          wl_f_plan: "Preferred Founding Option",
+          wl_btn: "Request Founding Access",
+          ft_tag: "Financial & Operational Control Plane for AI Agents",
+          ft_meta: "Zero-Payload Proxy · Pass-Through Keys · Stage A Validation Build"
+        },
+        ar: {
+          nav_calc: "حاسبة التكلفة",
+          nav_portal: "بوابة العميل",
+          nav_setup: "الربط في 5 دقائق",
+          nav_pricing: "الأسعار",
+          nav_cta: "دخول مبكر",
+          hero_title: "توقف عن تشغيل وكلاء الذكاء الاصطناعي وأنت معصوب العينين.",
+          hero_sub: "قاطع الدائرة المالي، وزر الإيقاف الفوري، وبوابة إثبات عائد الاستثمار لعملائك عبر n8n وMake وZapier. اربط أول وكيل خلال 5 دقائق بدون تغيير سطر كود واحد.",
+          hero_cta_1: "احجز سعر المؤسسين ($29/شهر)",
+          hero_cta_2: "احسب تكلفة الوكيل الحقيقية",
+          compat_label: "يعمل مع:",
+          sim_title: "محاكي البروكسي الحافّي الحي",
+          sim_status_ok: "الدائرة مغلقة (نشط)",
+          sim_status_warn: "تحذير 80% من الميزانية",
+          sim_status_tripped: "تم فصل القاطع (محظور)",
+          sim_m_spend: "إنفاق الساعة / السقف",
+          sim_m_loops: "حلقات التكرار المتطابقة",
+          sim_m_saved: "خسارة تم منعها",
+          sim_bar_label: "حِمل القاطع الساعي",
+          sim_btn_loop: "محاكاة حلقة تكرار 3 فجراً",
+          sim_btn_kill: "إيقاف طوارئ فوري",
+          sim_btn_reset: "إعادة ضبط",
+          sim_ready: 'Click "Simulate" above to test automatic 3:00 AM cutoff.',
+          sim_reset_msg: "Circuit reset. Ready for next test run.",
+          ev_eyebrow: "لماذا تنتقل الفرق في 2027؟",
+          ev_title: "العرض التجريبي أبهر الجميع. بيئة الإنتاج كشفت فجوة التكلفة والثقة.",
+          ev_lead: "حدود الإنفاق في OpenAI تُوقف حسابك بالكامل دفعة واحدة، وجداول Excel لا تخبرك أن الوكيل استنزف 400 دولار إلا بعد وصول الفاتورة.",
+          ev_1: "من قادة التقنية تعرضوا لرسوم ذكاء اصطناعي أو استهلاك مفاجئة خلال العام الماضي.",
+          ev_2: "متوسط التذبذب الشهري في فواتير الذكاء الاصطناعي للشركات بسبب التكرارات غير المراقبة.",
+          ev_3: "فقط من الشركات كانت تملك وسيلة لإيقاف وكيل الذكاء الاصطناعي فوراً عند وقوع خطأ أو إساءة.",
+          ev_4: "قفزة في عدد الشركات الصغيرة الداخلة لشراء أدوات AI مع دخول 2027 مما يضاعف الطلب على الوكالات.",
+          calc_eyebrow: "حاسبة اقتصاديات الوحدة المجانية 2027",
+          calc_title: "كم تكلّف «نتيجة تجارية واحدة» حقاً عبر n8n وMake وZapier؟",
+          calc_lead: "تحسب n8n بالتنفيذات، وMake بالرصيد الديناميكي، وZapier بالمهام، ومزودو النماذج بالتوكنات. وحّدها جميعاً في رقم واحد واضح واكشف حجم خسارة حلقة تكرار لساعة واحدة.",
+          calc_l_platform: "منصة الأتمتة",
+          calc_l_model: "فئة نموذج الذكاء الاصطناعي",
+          calc_l_runs: "عدد النتائج التجارية المكتملة / شهرياً",
+          calc_l_steps: "متوسط الخطوات واستدعاءات LLM لكل نتيجة",
+          calc_l_tokens: "متوسط التوكنات لكل استدعاء LLM",
+          calc_l_mins: "دقائق العمل البشري الموفّرة لكل نتيجة (بمعدل 30$/ساعة)",
+          calc_r_total: "إجمالي التكلفة الشهرية التقديرية",
+          calc_r_unit: "التكلفة الحقيقية لكل نتيجة",
+          calc_r_unit_sub: "شاملة المنصة + استهلاك التوكنات",
+          calc_r_roi_l: "القيمة المحققة للعميل / شهرياً",
+          calc_r_mult_l: "مضاعف العائد التقديري (ROI)",
+          calc_r_risk_t: "خطر حلقة تكرار غير محمية لمدة ساعة واحدة (300 تشغيل خاطئ/ساعة)",
+          calc_r_risk_d: "بدون قاطع دائرة لكل وكيل في CircuitLedger، يمكن لخطأ Webhook واحد ليلاً أن يلتهم هامش ربحك الشهري بالكامل.",
+          calc_cta_note: "هل تريد مراقبة هذه التكلفة لحظياً وإيقاف الحلقات تلقائياً؟",
+          calc_full_cmp: "قارن المنصات الأربع معاً",
+          calc_cta_btn: "احمِ هذا الوكيل",
+          port_eyebrow: "مصمّمة لمنع إلغاء عقود الوكالات",
+          port_title: "حوّل الأتمتة الخفية إلى بوابة عائد استثمار وتدقيق حيّة لعميلك.",
+          port_lead: "لا يلغي العميل اشتراك الصيانة الشهري عندما يرى بنفسه كل تذكرة محلولة، وكل دولار موفَّر، وكل خطأ تم احتواؤه تحت شعار وكالتك.",
+          port_wl: "وضع العلامة البيضاء للوكالة",
+          port_pdf: "طباعة / حفظ تقرير PDF",
+          port_healthy: "جميع القواطع سليمة",
+          port_date: "ديسمبر 2026",
+          port_k1: "النتائج الموثّقة",
+          port_k2: "التكلفة الكاملة للوكلاء",
+          port_k3: "الساعات الموفّرة تقديرياً",
+          port_k4: "الحوادث المحتواة",
+          port_audit: "سلسلة التدقيق: موثّقة بـ SHA-256 · 1,845 سجلاً مقاوماً للتلاعب · صفر نصوص عملاء مخزّنة",
+          port_powered: "مدعوم من CircuitLedger",
+          th_agent: "وكيل الأتمتة",
+          th_platform: "البنية",
+          th_outcomes: "النتائج",
+          th_cost: "التكلفة",
+          th_cap: "القاطع اليومي",
+          th_status: "الحالة",
+          set_eyebrow: "بدون تقييد SDK · بدون تخزين نصوص العملاء",
+          set_title: "اربط في 5 دقائق. واحتفظ بملكية 100% لمفاتيحك وبيانات عملائك.",
+          set_lead: "استبدل رابط Base URL واحداً في عقدة n8n أو Make أو Zapier. يطبّق بروكسي الحافة مفتوح المصدر حدود الميزانية وكشف التكرار في أقل من 25ms دون حفظ رسائل العملاء.",
+          set_t_n8n: "عقدة n8n",
+          set_t_make: "طلب Make.com",
+          set_t_wh: "Webhook النتيجة",
+          copy_idle: "نسخ",
+          copy_done: "تم النسخ!",
+          tr_1_t: "خصوصية Zero-Payload افتراضياً",
+          tr_1_d: "لا نخزّن نصوص Prompts أو ردود النموذج أبداً. يُسجَّل فقط عدد التوكنات، والتكلفة، والزمن، وبصمة SHA-256 أحادية الاتجاه لكشف التكرار.",
+          tr_2_t: "مفاتيح API عابرة (Pass-Through)",
+          tr_2_d: "يمر مفتاح OpenAI أو Anthropic أو Gemini عبر ترويسة الطلب مباشرة للمزود ولا يُكتب أبداً في قاعدة بياناتنا.",
+          tr_3_t: "بروكسي مفتوح المصدر قابل للتدقيق",
+          tr_3_d: "طبقة Cloudflare Worker مفتوحة المصدر ليتمكن أي مطور أو عميل من مراجعة كل سطر قبل الربط.",
+          pr_eyebrow: "تسعير واضح وشفاف",
+          pr_title: "منع حلقة تكرار واحدة أو الحفاظ على عميل واحد يغطي اشتراك السنة كاملة.",
+          pr_monthly: "شهري",
+          pr_annual: "سنوي (وفّر 20%)",
+          pr_curr_usd: "دولار ($) — عالمي",
+          pr_curr_dzd: "دينار جزائري — الذهبية / CIB",
+          p1_tier: "المستقل (Solo)",
+          p1_desc: "لمطوري ومستشاري n8n وMake الذين يديرون حتى 3 عملاء.",
+          p1_f1: "حتى 10 وكلاء ذكاء اصطناعي و3 عملاء",
+          p1_f2: "100,000 طلب بروكسي شهرياً",
+          p1_f3: "سقف ميزانية بالساعة/اليوم + كاشف Loops",
+          p1_f4: "تنبيهات فورية على Slack وTelegram والبريد",
+          p1_f5: "بوابة عميل قابلة للمشاركة (سجل 30 يوماً)",
+          p2_tier: "باقة الوكالة (Agency Pro) · الأكثر طلباً",
+          p2_desc: "لوكالات الأتمتة التي تثبت العائد وتمنع إلغاء اشتراكات العملاء.",
+          p2_f1: "حتى 50 وكيلاً و15 عميلاً",
+          p2_f2: "500,000 طلب بروكسي شهرياً",
+          p2_f3: "بوابة عملاء White-Label + تقارير PDF آلية",
+          p2_f4: "زر إيقاف موحّد (البروكسي + API n8n/Make)",
+          p2_f5: "سجل تدقيق متسلسل بـ SHA-256 لمدة 90 يوماً",
+          p3_tier: "الشركات والوكالات الكبرى (Scale)",
+          p3_desc: "للفرق والوكالات ذات المتطلبات الرقابية العالية.",
+          p3_f1: "حتى 200 وكيل و50 عميلاً",
+          p3_f2: "2,000,000 طلب بروكسي شهرياً",
+          p3_f3: "دومين مخصص لبوابة العملاء (portal.agency.com)",
+          p3_f4: "صلاحيات الفريق RBAC + سجل تدقيق سنة كاملة",
+          p3_f5: "أولوية دعم وتسعير مخصص للنماذج",
+          pr_cta: "احجز دخولاً مبكراً",
+          wl_eyebrow: "دفعة المؤسسين · محدودة لـ 25 فريقاً فقط",
+          wl_title: "ثبّت باقة Agency Pro بسعر 29 دولاراً شهرياً مدى الحياة وساهم في تشكيل الإصدار 1.0.",
+          wl_desc: "نقبل حالياً أول 15–20 وكالة أتمتة وفريق عمليات قبل الإطلاق العام. انضم لدفعة المؤسسين لتحصل على تدقيق مجاني لوكيلك وسعر تأسيسي ثابت.",
+          wl_note: "الدفع الدولي عبر Lemon Squeezy (بطاقة بنكية/PayPal مع إدارة VAT) · الدفع المحلي في الجزائر عبر Chargily Pay (الذهبية وCIB).",
+          wl_f_email: "البريد الإلكتروني للعمل",
+          wl_f_role: "دورك الحالي",
+          wl_f_stack: "المنصات التي تشغّلها في الإنتاج",
+          stack_custom: "API مخصّص",
+          wl_f_plan: "خيار الانضمام المفضّل",
+          wl_btn: "اطلب الانضمام لدفعة المؤسسين",
+          ft_tag: "طبقة التحكم المالي والتشغيلي لوكلاء الذكاء الاصطناعي",
+          ft_meta: "بروكسي Zero-Payload · مفاتيح Pass-Through · نسخة تحقق Stage A"
+        }
+      };
+
+      const selectTranslations = {
+        "calc-platform": {
+          en: {
+            n8n_cloud: "n8n Cloud (Execution-based)",
+            n8n_self: "n8n Self-Hosted (VPS ~ $12/mo)",
+            make: "Make.com (Credit-based)",
+            zapier: "Zapier (Task-based)"
+          },
+          ar: {
+            n8n_cloud: "n8n السحابي (حسب التنفيذات)",
+            n8n_self: "n8n مستضاف ذاتياً (خادم ~12$/شهر)",
+            make: "Make.com (حسب الأرصدة)",
+            zapier: "Zapier (حسب المهام)"
+          }
+        },
+        "calc-model": {
+          en: {
+            frontier: "Frontier Reasoning ($5 in / $15 out per 1M)",
+            mid: "Balanced Production ($3 in / $12 out per 1M)",
+            fast: "Fast / Flash Tier ($0.30 in / $1.20 out per 1M)"
+          },
+          ar: {
+            frontier: "نماذج التفكير المتقدمة (5$ إدخال / 15$ إخراج)",
+            mid: "نماذج الإنتاج المتوازنة (3$ إدخال / 12$ إخراج)",
+            fast: "النماذج السريعة Flash (0.30$ إدخال / 1.20$ إخراج)"
+          }
+        },
+        "wl-role": {
+          en: {
+            agency: "AI Automation Agency / Consultant",
+            smb_ops: "SMB Operations / Tech Lead",
+            indie: "Solo Builder / Developer"
+          },
+          ar: {
+            agency: "وكالة أتمتة ذكاء اصطناعي / مستشار",
+            smb_ops: "مدير عمليات / تقنية في شركة صغيرة",
+            indie: "مطور أو مؤسس مستقل"
+          }
+        },
+        "wl-plan": {
+          en: {
+            founding: "Founding Agency Pro ($29/mo locked)",
+            solo: "Solo Builder ($29/mo)",
+            beta: "Free Beta + 15-min Discovery Call"
+          },
+          ar: {
+            founding: "سعر المؤسسين لباقة Agency Pro (29$/شهر ثابت)",
+            solo: "باقة المستقل Solo (29$/شهر)",
+            beta: "تجربة مجانية + مكالمة استكشاف 15 دقيقة"
+          }
+        }
+      };
+
+      let currentLang = "en";
+      let lastSubmittedState = null;
+      const langToggleBtn = document.getElementById("lang-toggle");
+
+      function translateSelects(lang) {
+        Object.keys(selectTranslations).forEach((selId) => {
+          const sel = document.getElementById(selId);
+          if (!sel) return;
+          Array.from(sel.options).forEach((opt) => {
+            const label = selectTranslations[selId][lang][opt.value];
+            if (label) opt.textContent = label;
+          });
+        });
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        langToggleBtn.textContent = lang === "ar" ? "English" : "العربية";
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (i18n[lang][key]) {
+            el.textContent = i18n[lang][key];
+          }
+        });
+
+        translateSelects(lang);
+        document.getElementById("btn-copy-code").textContent = i18n[lang].copy_idle;
+        document.getElementById("tab-client-a").textContent = lang === "ar" ? "أطلس العقارية (n8n + OpenAI)" : "Atlas Real Estate (n8n + OpenAI)";
+        document.getElementById("tab-client-b").textContent = lang === "ar" ? "نور للتجارة (Make + Claude)" : "Noor Commerce (Make + Claude)";
+        document.getElementById("portal-date-badge").textContent = i18n[lang].port_date;
+        document.getElementById("portal-audit-hash").textContent = i18n[lang].port_audit;
+        document.getElementById("portal-powered").textContent = i18n[lang].port_powered;
+
+        if (!simTripped && !simInterval) {
+          elStatusText.textContent = i18n[lang].sim_status_ok;
+        } else if (simTripped) {
+          elStatusText.textContent = i18n[lang].sim_status_tripped;
+        }
+
+        if (lastSubmittedState) {
+          renderWaitlistMessage(lastSubmittedState);
+        }
+
+        updateCalculator();
+        renderPricing();
+        renderPortal();
+      }
+
+      langToggleBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "en" ? "ar" : "en");
+      });
+
+      /* =====================================================================
+         2. Live Interactive Circuit Breaker Simulator
+         ===================================================================== */
+      let simInterval = null;
+      let simSpend = 2.10;
+      let simLoops = 0;
+      let simTripped = false;
+      const hourlyCap = 15.00;
+
+      const elStatusTag = document.getElementById("sim-status-tag");
+      const elStatusText = document.getElementById("sim-status-text");
+      const elSpend = document.getElementById("sim-spend");
+      const elLoops = document.getElementById("sim-loops");
+      const elSaved = document.getElementById("sim-saved");
+      const elPct = document.getElementById("sim-pct");
+      const elBar = document.getElementById("sim-bar");
+      const elLog = document.getElementById("sim-log");
+      const elBanner = document.getElementById("sim-banner");
+
+      function appendLog(time, badge, cls, text) {
+        const line = document.createElement("div");
+        line.className = "log-line";
+        line.innerHTML =
+          '<span class="log-time">' + time + "</span>" +
+          '<span class="log-badge ' + cls + '">' + badge + "</span>" +
+          "<span>" + text + "</span>";
+        elLog.appendChild(line);
+        elLog.scrollTop = elLog.scrollHeight;
+      }
+
+      function resetLogLines(isReset) {
+        elLog.innerHTML = "";
+        appendLog("02:58:11", "200 OK", "log-ok", "n8n -> gpt-4o-mini | 1,140 tok | $0.0018 | outcome=ticket_resolved");
+        appendLog("02:59:04", "200 OK", "log-ok", "n8n -> claude-sonnet | 2,410 tok | $0.0214 | outcome=lead_qualified");
+        appendLog("02:59:42", "[READY]", "", isReset ? i18n[currentLang].sim_reset_msg : i18n[currentLang].sim_ready);
+      }
+
+      function renderSimMetrics() {
+        const pct = Math.min(100, Math.round((simSpend / hourlyCap) * 100));
+        elSpend.innerHTML = "$" + simSpend.toFixed(2) + ' <span style="font-size:12px;color:#94A3B8;">/ $15</span>';
+        elLoops.textContent = simLoops + " / 5";
+        elLoops.className = "sim-metric-val mono ltr-num" + (simLoops >= 4 ? " danger" : "");
+        elPct.textContent = pct + "%";
+        elBar.style.width = pct + "%";
+        if (simTripped) {
+          elBar.style.background = "#DC2626";
+        } else if (pct >= 75) {
+          elBar.style.background = "#D97706";
+        } else {
+          elBar.style.background = "#14B8A6";
+        }
+      }
+
+      function tripCircuit(reason, savedAmount) {
+        if (simInterval) {
+          clearInterval(simInterval);
+          simInterval = null;
+        }
+        simTripped = true;
+        elStatusTag.className = "status-tag tripped";
+        elStatusText.textContent = i18n[currentLang].sim_status_tripped;
+        elSaved.textContent = "$" + savedAmount.toFixed(2);
+        renderSimMetrics();
+        elBanner.className = "sim-banner visible";
+        elBanner.textContent = reason;
+      }
+
+      document.getElementById("btn-sim-loop").addEventListener("click", () => {
+        if (simTripped || simInterval) return;
+        let step = 0;
+        const times = ["03:00:01", "03:00:02", "03:00:03", "03:00:04", "03:00:05"];
+        simInterval = setInterval(() => {
+          step++;
+          simLoops = step;
+          simSpend += 2.38;
+          renderSimMetrics();
+
+          if (step < 5) {
+            appendLog(
+              times[step - 1],
+              step >= 4 ? "WARN" : "200 OK",
+              step >= 4 ? "log-warn" : "log-ok",
+              "n8n -> claude-sonnet | hash=9f4a..c2 (dup #" + step + ") | +$2.38"
+            );
+            if (step === 4) {
+              elStatusTag.className = "status-tag warn";
+              elStatusText.textContent = i18n[currentLang].sim_status_warn;
+            }
+          } else {
+            appendLog(
+              times[4],
+              "429 BLOCKED",
+              "log-err",
+              "CircuitLedger Loop Guard tripped (5 identical hashes in 5s) -> n8n paused + Telegram alert sent."
+            );
+            const msg = currentLang === "ar"
+              ? "تم قطع الطلب تلقائياً خلال 142ms وإيقاف سير العمل في n8n وإرسال تنبيه Telegram. الخسارة المحتملة التي تم منعها: $342.80."
+              : "Auto-tripped in 142ms. n8n workflow paused via API & Telegram alert sent. Projected overnight burn prevented: $342.80.";
+            tripCircuit(msg, 342.80);
+          }
+        }, 320);
+      });
+
+      document.getElementById("btn-sim-kill").addEventListener("click", () => {
+        if (simTripped) return;
+        appendLog("NOW", "403 KILLED", "log-err", "Manual Emergency Kill-Switch activated -> Proxy blocked + n8n/Make scenarios deactivated.");
+        const msg = currentLang === "ar"
+          ? "تم تفعيل زر الإيقاف الطارئ يدوياً: تم حظر البروكسي وإرسال أمر إيقاف فوري لـ n8n وMake."
+          : "Manual Emergency Kill-Switch engaged: Edge Proxy locked & n8n/Make deactivate webhooks dispatched.";
+        tripCircuit(msg, 180.00);
+      });
+
+      document.getElementById("btn-sim-reset").addEventListener("click", () => {
+        if (simInterval) {
+          clearInterval(simInterval);
+          simInterval = null;
+        }
+        simSpend = 2.10;
+        simLoops = 0;
+        simTripped = false;
+        elStatusTag.className = "status-tag ok";
+        elStatusText.textContent = i18n[currentLang].sim_status_ok;
+        elSaved.textContent = "$0.00";
+        elBanner.className = "sim-banner";
+        resetLogLines(true);
+        renderSimMetrics();
+      });
+
+      /* =====================================================================
+         3. Free 2027 AI Agent Unit-Economics & Loop-Burn Calculator
+         ===================================================================== */
+      const elPlatform = document.getElementById("calc-platform");
+      const elModel = document.getElementById("calc-model");
+      const elRuns = document.getElementById("calc-runs");
+      const elSteps = document.getElementById("calc-steps");
+      const elTokens = document.getElementById("calc-tokens");
+      const elMins = document.getElementById("calc-minutes");
+
+      const modelRates = {
+        frontier: 0.75 * 5.0 + 0.25 * 15.0,
+        mid: 0.75 * 3.0 + 0.25 * 12.0,
+        fast: 0.75 * 0.30 + 0.25 * 1.20
+      };
+
+      function estimatePlatformCost(platform, runs, steps) {
+        if (platform === "n8n_self") {
+          return runs > 15000 ? 24 : 12;
+        }
+        if (platform === "n8n_cloud") {
+          if (runs <= 2500) return 24;
+          if (runs <= 10000) return 60;
+          return 60 + Math.ceil((runs - 10000) / 10000) * 50;
+        }
+        if (platform === "make") {
+          const credits = runs * steps;
+          if (credits <= 10000) return 11;
+          return Math.ceil(credits / 10000) * 11;
+        }
+        const tasks = runs * steps;
+        if (tasks <= 750) return 29.99;
+        if (tasks <= 2000) return 69;
+        if (tasks <= 50000) return 299;
+        return 299 + Math.ceil((tasks - 50000) / 50000) * 280;
+      }
+
+      function updateCalculator() {
+        const platform = elPlatform.value;
+        const model = elModel.value;
+        const runs = Number(elRuns.value);
+        const steps = Number(elSteps.value);
+        const llmCalls = Math.max(1, Math.round(steps / 2));
+        const tokensPerCall = Number(elTokens.value);
+        const minsSaved = Number(elMins.value);
+
+        document.getElementById("val-runs").textContent = runs.toLocaleString("en-US");
+        document.getElementById("val-steps").textContent =
+          currentLang === "ar"
+            ? steps + " خطوات (" + llmCalls + " استدعاءات LLM)"
+            : steps + " steps (" + llmCalls + " LLM calls)";
+        document.getElementById("val-tokens").innerHTML =
+          currentLang === "ar"
+            ? '<span class="ltr-num">' + tokensPerCall.toLocaleString("en-US") + "</span> توكن"
+            : tokensPerCall.toLocaleString("en-US") + " tok";
+        document.getElementById("val-minutes").textContent = minsSaved + (currentLang === "ar" ? " دقيقة" : " min");
+
+        const platformCost = estimatePlatformCost(platform, runs, steps);
+        const totalTokens = runs * llmCalls * tokensPerCall;
+        const tokenCost = (totalTokens / 1_000_000) * modelRates[model];
+        const totalCost = platformCost + tokenCost;
+        const unitCost = totalCost / runs;
+
+        const laborValue = (runs * minsSaved / 60) * 30;
+        const roi = totalCost > 0 ? laborValue / totalCost : 0;
+
+        const loopTokens = 300 * llmCalls * tokensPerCall;
+        const loopTokenBurn = (loopTokens / 1_000_000) * modelRates[model];
+        const loopPlatformOverage = platform === "zapier" ? 28 : platform === "make" ? 8 : 3;
+        const totalLoopBurn = loopTokenBurn + loopPlatformOverage;
+
+        document.getElementById("res-total").textContent = "$" + totalCost.toFixed(2);
+        document.getElementById("res-breakdown").innerHTML =
+          currentLang === "ar"
+            ? 'المنصة <span class="mono ltr-num">$' + platformCost.toFixed(0) + '</span> + التوكنات <span class="mono ltr-num">$' + tokenCost.toFixed(2) + "</span>"
+            : '<span class="mono">Platform $' + platformCost.toFixed(0) + " + Tokens $" + tokenCost.toFixed(2) + "</span>";
+        document.getElementById("res-unit").textContent = "$" + unitCost.toFixed(3);
+        document.getElementById("res-value").textContent = "$" + Math.round(laborValue).toLocaleString("en-US");
+        document.getElementById("res-roi").textContent = roi.toFixed(1) + "x";
+        document.getElementById("res-burn").innerHTML =
+          currentLang === "ar"
+            ? '<span class="ltr-num">$' + totalLoopBurn.toFixed(2) + "</span> / ساعة"
+            : '<span class="ltr-num">$' + totalLoopBurn.toFixed(2) + " / hr</span>";
+      }
+
+      [elPlatform, elModel, elRuns, elSteps, elTokens, elMins].forEach((el) => {
+        el.addEventListener("input", updateCalculator);
+        el.addEventListener("change", updateCalculator);
+      });
+
+      /* =====================================================================
+         4. Interactive Client ROI Portal Preview
+         ===================================================================== */
+      const clientsData = {
+        atlas: {
+          nameEn: "Atlas Real Estate Group",
+          nameAr: "مجموعة أطلس العقارية",
+          outcomes: "1,842",
+          outcomeTypeEn: "Qualified Buyer Leads",
+          outcomeTypeAr: "عملاء عقارات مؤهلون",
+          cost: "$198.40",
+          unitVal: "$0.108",
+          hoursNum: "153.5",
+          valueVal: "$4,605",
+          incidentsCount: "3",
+          savedVal: "$412.00",
+          rows: [
+            { nameEn: "Inbound Lead Qualifier", nameAr: "مؤهّل العملاء الواردين", stack: "n8n + GPT-4o-mini", outcomes: "1,120", cost: "$64.20", capVal: "$15", status: "Active" },
+            { nameEn: "WhatsApp Viewing Scheduler", nameAr: "منسّق معاينات واتساب", stack: "n8n + Claude Sonnet", outcomes: "518", cost: "$102.90", capVal: "$20", status: "Active" },
+            { nameEn: "CRM Enrichment Sync", nameAr: "مزامنة وإثراء CRM", stack: "Zapier + Gemini Flash", outcomes: "204", cost: "$31.30", capVal: "$10", status: "80% Cap" }
+          ]
+        },
+        noor: {
+          nameEn: "Noor Commerce D2C",
+          nameAr: "متجر نور للتجارة الإلكترونية",
+          outcomes: "4,310",
+          outcomeTypeEn: "Resolved Support Tickets",
+          outcomeTypeAr: "تذاكر دعم محلولة",
+          cost: "$312.80",
+          unitVal: "$0.073",
+          hoursNum: "287.0",
+          valueVal: "$8,610",
+          incidentsCount: "5",
+          savedVal: "$695.00",
+          rows: [
+            { nameEn: "Order Tracking & Return Triage", nameAr: "تتبع الطلبات وفرز المرتجعات", stack: "Make + Claude Sonnet", outcomes: "2,940", cost: "$218.50", capVal: "$25", status: "Active" },
+            { nameEn: "COD Confirmation Follow-up", nameAr: "متابعة تأكيد طلبات الدفع عند الاستلام", stack: "n8n + Gemini Flash", outcomes: "1,370", cost: "$94.30", capVal: "$15", status: "Active" }
+          ]
+        }
+      };
+
+      let activeClientKey = "atlas";
+      const wlCheckbox = document.getElementById("toggle-whitelabel");
+
+      function renderPortal() {
+        const c = clientsData[activeClientKey];
+        const isWL = wlCheckbox.checked;
+        document.getElementById("portal-brand-label").textContent = isWL
+          ? (currentLang === "ar" ? "وكالة كينيتيك للأتمتة — بوابة العميل الرسمية" : "KINETIC AUTOMATION AGENCY — CLIENT PORTAL")
+          : (currentLang === "ar" ? "CIRCUITLEDGER — بوابة العمليات الحية" : "CIRCUITLEDGER — LIVE OPERATIONS PORTAL");
+        document.getElementById("portal-powered").style.opacity = isWL ? "0.28" : "1";
+        document.getElementById("portal-client-name").textContent = currentLang === "ar" ? c.nameAr : c.nameEn;
+        document.getElementById("p-outcomes").textContent = c.outcomes;
+        document.getElementById("p-outcome-type").textContent = currentLang === "ar" ? c.outcomeTypeAr : c.outcomeTypeEn;
+        document.getElementById("p-cost").textContent = c.cost;
+        document.getElementById("p-unit").innerHTML =
+          currentLang === "ar"
+            ? '<span class="mono ltr-num">' + c.unitVal + "</span> / نتيجة"
+            : '<span class="mono">' + c.unitVal + " / outcome</span>";
+        document.getElementById("p-hours").innerHTML =
+          currentLang === "ar"
+            ? '<span class="ltr-num">' + c.hoursNum + "</span> ساعة"
+            : '<span class="ltr-num">' + c.hoursNum + " hrs</span>";
+        document.getElementById("p-value").innerHTML =
+          currentLang === "ar"
+            ? 'ما يعادل <span class="mono ltr-num">~' + c.valueVal + "</span> عمل بشري"
+            : "~" + c.valueVal + " labor equivalent";
+        document.getElementById("p-incidents").innerHTML =
+          currentLang === "ar"
+            ? c.incidentsCount + " حلقات تكرار"
+            : c.incidentsCount + " loops";
+        document.getElementById("p-saved-burn").innerHTML =
+          currentLang === "ar"
+            ? 'تم منع خسارة <span class="mono ltr-num">' + c.savedVal + "</span>"
+            : c.savedVal + " overage prevented";
+
+        const tbody = document.getElementById("portal-tbody");
+        tbody.innerHTML = "";
+        c.rows.forEach((r) => {
+          const tr = document.createElement("tr");
+          const pillCls = r.status === "Active" ? "pill-ok" : "pill-warn";
+          const statusLabel = currentLang === "ar"
+            ? (r.status === "Active" ? "نشط" : "80% من السقف")
+            : r.status;
+          const wfName = currentLang === "ar" ? r.nameAr : r.nameEn;
+          const capHtml = currentLang === "ar"
+            ? '<span class="mono ltr-num">' + r.capVal + "</span>/يوم"
+            : '<span class="mono ltr-num">' + r.capVal + "/day</span>";
+          tr.innerHTML =
+            "<td><strong>" + wfName + "</strong></td>" +
+            '<td class="mono"><span class="ltr-num">' + r.stack + "</span></td>" +
+            '<td class="mono"><span class="ltr-num">' + r.outcomes + "</span></td>" +
+            '<td class="mono"><span class="ltr-num">' + r.cost + "</span></td>" +
+            "<td>" + capHtml + "</td>" +
+            '<td><span class="pill ' + pillCls + '">' + statusLabel + "</span></td>";
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.querySelectorAll("[data-client]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-client]").forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          activeClientKey = btn.getAttribute("data-client");
+          renderPortal();
+        });
+      });
+
+      wlCheckbox.addEventListener("change", renderPortal);
+      document.getElementById("btn-export-pdf").addEventListener("click", () => window.print());
+
+      /* =====================================================================
+         5. Setup Code Tabs & Clipboard Copy
+         ===================================================================== */
+      const setupSnippets = {
+        n8n: {
+          file: "n8n-credential-config.txt",
+          code: `// In your n8n OpenAI / Anthropic / Gemini Credential:
+Base URL: https://edge.circuitledger.io/v1/openai
+Header X-CL-Agent-Key: cl_live_agent_support_9a82f...
+
+// Zero changes to prompts, memory, or tools.
+// Your OpenAI API Key stays in Authorization header (Pass-Through).`
+        },
+        make: {
+          file: "make-http-module.txt",
+          code: `// In your Make.com HTTP / OpenAI Module:
+URL: https://edge.circuitledger.io/v1/anthropic/messages
+Headers:
+  x-api-key: {{your_anthropic_key}}   // Never stored
+  X-CL-Agent-Key: cl_live_client_noor_44e1...
+  X-CL-Client-ID: client_noor_commerce`
+        },
+        webhook: {
+          file: "outcome-webhook.json",
+          code: `// Optional 1-node Webhook at the end of your workflow
+POST https://api.circuitledger.io/v1/outcomes
+Headers: { "X-CL-Agent-Key": "cl_live_agent_support_9a82f..." }
+Body:
+{
+  "outcome_type": "ticket_resolved",
+  "platform": "n8n",
+  "platform_steps": 6,
+  "status": "success"
+}`
+        }
+      };
+
+      const elSetupCode = document.getElementById("setup-code");
+      const elSetupFile = document.getElementById("setup-filename");
+      const btnCopy = document.getElementById("btn-copy-code");
+      let activeSnippet = "n8n";
+
+      function renderSetupCode() {
+        elSetupFile.textContent = setupSnippets[activeSnippet].file;
+        elSetupCode.textContent = setupSnippets[activeSnippet].code;
+      }
+
+      document.querySelectorAll("[data-setup]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-setup]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeSnippet = btn.getAttribute("data-setup");
+          renderSetupCode();
+        });
+      });
+
+      btnCopy.addEventListener("click", () => {
+        const text = setupSnippets[activeSnippet].code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            btnCopy.textContent = i18n[currentLang].copy_done;
+            setTimeout(() => { btnCopy.textContent = i18n[currentLang].copy_idle; }, 1600);
+          }).catch(() => {
+            btnCopy.textContent = i18n[currentLang].copy_done;
+          });
+        }
+      });
+
+      /* =====================================================================
+         6. Pricing Toggle (Monthly/Annual & USD/DZD)
+         ===================================================================== */
+      let billing = "monthly";
+      let currency = "USD";
+
+      const pricingMatrix = {
+        USD: {
+          monthly: { solo: "$29", pro: "$69", scale: "$149" },
+          annual: { solo: "$23", pro: "$55", scale: "$119" }
+        },
+        DZD: {
+          monthly: { solo: "4,500 دج", pro: "10,500 دج", scale: "22,500 دج" },
+          annual: { solo: "3,600 دج", pro: "8,400 دج", scale: "18,000 دج" }
+        }
+      };
+
+      function renderPricing() {
+        const periodLabel = currentLang === "ar" ? "/شهر" : "/mo";
+        const p = pricingMatrix[currency][billing];
+        const wrapPrice = (val) => currency === "USD" ? '<span class="ltr-num">' + val + "</span>" : val;
+        document.getElementById("price-solo").innerHTML = wrapPrice(p.solo) + ' <span class="price-period">' + periodLabel + "</span>";
+        document.getElementById("price-pro").innerHTML = wrapPrice(p.pro) + ' <span class="price-period">' + periodLabel + "</span>";
+        document.getElementById("price-scale").innerHTML = wrapPrice(p.scale) + ' <span class="price-period">' + periodLabel + "</span>";
+
+        const proBtn = document.getElementById("btn-pro-cta");
+        if (currency === "DZD") {
+          proBtn.textContent = currentLang === "ar"
+            ? "ثبّت سعر المؤسسين (4,500 دج/شهر)"
+            : "Lock Founding Rate (4,500 DZD/mo)";
+        } else {
+          proBtn.textContent = currentLang === "ar"
+            ? "ثبّت سعر المؤسسين (29$/شهر)"
+            : "Lock Founding Rate ($29/mo)";
+        }
+      }
+
+      document.querySelectorAll("[data-billing]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-billing]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          billing = btn.getAttribute("data-billing");
+          renderPricing();
+        });
+      });
+
+      document.querySelectorAll("[data-currency]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-currency]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currency = btn.getAttribute("data-currency");
+          renderPricing();
+        });
+      });
+
+      document.querySelectorAll("[data-select-plan]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const planKey = link.getAttribute("data-select-plan");
+          document.getElementById("wl-plan").value = planKey;
+        });
+      });
+
+      /* =====================================================================
+         7. Waitlist Smoke-Test Form (Formspree / Web3Forms + UTM Attribution)
+         ===================================================================== */
+      // To receive live signups by email, paste your free Formspree URL OR Web3Forms key below:
+      const WAITLIST_CONFIG = {
+        formspreeUrl: "",
+        web3formsKey: "aefe3785-ad15-4b69-9859-51956c0e83db"
+      };
+
+      const form = document.getElementById("waitlist-form");
+      const msgBox = document.getElementById("wl-msg");
+      const submitBtn = document.getElementById("wl-submit");
+
+      function getAttribution() {
+        const params = new URLSearchParams(window.location.search);
+        return {
+          utm_source: params.get("utm_source") || "direct",
+          utm_medium: params.get("utm_medium") || "",
+          utm_campaign: params.get("utm_campaign") || "",
+          referrer: document.referrer || "none",
+          lang: currentLang
+        };
+      }
+
+      function renderWaitlistMessage(state) {
+        if (!state) return;
+        if (state.type === "err") {
+          msgBox.className = "form-msg err";
+          msgBox.textContent = currentLang === "ar"
+            ? "يرجى إدخال بريد إلكتروني صحيح للعمل."
+            : "Please enter a valid work email address.";
+          return;
+        }
+        if (state.type === "net_err") {
+          msgBox.className = "form-msg err";
+          msgBox.textContent = currentLang === "ar"
+            ? "تعذر إرسال الطلب مؤقتاً بسبب الاتصال. يرجى المحاولة مرة أخرى خلال ثوانٍ."
+            : "Could not submit right now due to a network error. Please try again in a moment.";
+          return;
+        }
+        const planLabel = selectTranslations["wl-plan"][currentLang][state.planKey] || state.planKey;
+        msgBox.className = "form-msg ok";
+        msgBox.textContent = currentLang === "ar"
+          ? "تم تسجيل طلبك بنجاح (" + state.email + ") لخيار: " + planLabel + ". سنتواصل معك خلال 24 ساعة لترتيب جلسة الإعداد."
+          : "Spot reserved for " + state.email + " (" + planLabel + "). We will reach out within 24 hours to schedule your 10-minute workflow setup.";
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const gotcha = document.getElementById("wl-gotcha");
+        if (gotcha && gotcha.value.trim() !== "") return;
+
+        const email = document.getElementById("wl-email").value.trim();
+        const role = document.getElementById("wl-role").value;
+        const planKey = document.getElementById("wl-plan").value;
+        const stacks = Array.from(document.querySelectorAll('input[name="stack"]:checked')).map((c) => c.value);
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!emailValid) {
+          lastSubmittedState = { type: "err" };
+          renderWaitlistMessage(lastSubmittedState);
+          return;
+        }
+
+        const submission = {
+          email,
+          role,
+          planKey,
+          stacks: stacks.join(", ") || "none",
+          currency,
+          billing,
+          ...getAttribution(),
+          timestamp: new Date().toISOString()
+        };
+
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = currentLang === "ar" ? "جاري التسجيل..." : "Submitting...";
+
+        try {
+          if (WAITLIST_CONFIG.formspreeUrl) {
+            const res = await fetch(WAITLIST_CONFIG.formspreeUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify(submission)
+            });
+            if (!res.ok) throw new Error("Formspree HTTP " + res.status);
+          } else if (WAITLIST_CONFIG.web3formsKey) {
+            const res = await fetch("https://api.web3forms.com/submit", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Accept": "application/json" },
+              body: JSON.stringify({
+                access_key: WAITLIST_CONFIG.web3formsKey,
+                from_name: "CircuitLedger Waitlist",
+                subject: "New CircuitLedger Founding Waitlist Signup (" + planKey + ")",
+                ...submission
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || data.success !== true) {
+              throw new Error(data.message || "Web3Forms HTTP " + res.status);
+            }
+          }
+
+          try {
+            const existing = JSON.parse(localStorage.getItem("circuitledger_waitlist") || "[]");
+            existing.push(submission);
+            localStorage.setItem("circuitledger_waitlist", JSON.stringify(existing));
+          } catch (_err) {
+            // Ignore storage restrictions in sandboxed previews
+          }
+
+          lastSubmittedState = { type: "ok", email, planKey };
+          renderWaitlistMessage(lastSubmittedState);
+          form.reset();
+        } catch (_netErr) {
+          lastSubmittedState = { type: "net_err" };
+          renderWaitlistMessage(lastSubmittedState);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      });
+
+      // Initialize all interactive views
+      resetLogLines(false);
+      renderSimMetrics();
+      updateCalculator();
+      renderPortal();
+      renderSetupCode();
+      renderPricing();
+    })();
+  </script>
+</body>
+</html>

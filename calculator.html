@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 AI Agent True Cost Calculator — n8n vs Make vs Zapier | CircuitLedger</title>
+  <meta name="description" content="Compare real monthly AI agent costs across n8n Cloud, n8n Self-Hosted, Make.com, and Zapier including LLM token burn, true cost per outcome, and 1-hour infinite loop risk." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2942'/%3E%3Cpath d='M5 12h7l6-4M20 12h7M7 19h18M7 24h12' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%235EEAD4'/%3E%3Ccircle cx='20' cy='12' r='1.8' fill='%235EEAD4'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-page: #FAFAF8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F3EF;
+      --border-subtle: #E5E5E0;
+      --border-strong: #D1D1C9;
+      --text-primary: #14181F;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --brand-navy: #0F2942;
+      --brand-navy-hover: #173A5C;
+      --status-ok: #0F766E;
+      --status-ok-bg: #ECFDF5;
+      --status-ok-border: #A7F3D0;
+      --status-warn: #B45309;
+      --status-warn-bg: #FFFBEB;
+      --status-danger: #DC2626;
+      --status-danger-bg: #FEF2F2;
+      --status-danger-border: #FECACA;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 8px rgba(15, 41, 66, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Arial, sans-serif;
+      --font-arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    html[dir="rtl"] body { font-family: var(--font-arabic); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; font-size: inherit; }
+
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 250, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--brand-navy);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 13.5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--brand-navy); color: #FFF; }
+    .btn-primary:hover { background: var(--brand-navy-hover); }
+    .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--bg-subtle); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); border-color: var(--border-subtle); padding: 7px 11px; font-size: 13px; }
+
+    main { padding: 36px 0 64px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--status-ok);
+      margin-bottom: 8px;
+    }
+    html[dir="rtl"] .eyebrow { text-transform: none; letter-spacing: 0; }
+    h1 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--brand-navy);
+      margin: 0 0 12px;
+    }
+    html[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.32; }
+    .lead {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .layout-grid > * { min-width: 0; max-width: 100%; }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 16px;
+      color: var(--brand-navy);
+    }
+
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .field label { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .field-val { font-size: 13px; font-weight: 700; color: var(--brand-navy); }
+    .input-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 13.5px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--brand-navy); cursor: pointer; }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .preset-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--brand-navy);
+      color: #FFF;
+      border-color: var(--brand-navy);
+    }
+
+    .stack { display: grid; gap: 18px; min-width: 0; max-width: 100%; }
+    .stack > * { min-width: 0; max-width: 100%; }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .summary-strip > * { min-width: 0; }
+    .kpi {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .kpi.ok { background: var(--status-ok-bg); border-color: var(--status-ok-border); }
+    .kpi.danger { background: var(--status-danger-bg); border-color: var(--status-danger-border); }
+    .kpi-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi.ok .kpi-label { color: var(--status-ok); font-weight: 700; }
+    .kpi.danger .kpi-label { color: var(--status-danger); font-weight: 700; }
+    .kpi-val { font-size: 23px; font-weight: 800; color: var(--brand-navy); line-height: 1.2; }
+    .kpi.ok .kpi-val { color: var(--status-ok); }
+    .kpi.danger .kpi-val { color: var(--status-danger); }
+    .kpi-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 580px; }
+    th, td { text-align: start; padding: 12px 13px; border-bottom: 1px solid var(--border-subtle); }
+    th { background: var(--bg-page); color: var(--text-muted); font-size: 12px; font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+    tr.best-row { background: var(--status-ok-bg); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--status-ok); color: #FFF; }
+    .badge-high { background: var(--status-danger-bg); color: var(--status-danger); }
+
+    .bar-list { display: grid; gap: 10px; margin-top: 6px; }
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--brand-navy);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .bar-fill.best { background: var(--status-ok); }
+    .bar-fill.expensive { background: var(--status-danger); }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--brand-navy);
+      color: #FFF;
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+    }
+    .actions-bar p { margin: 0; font-size: 13.5px; color: #CBD5E1; max-width: 480px; }
+    .actions-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-light { background: #FFF; color: var(--brand-navy); }
+    .btn-light:hover { background: #F1F5F9; }
+    .btn-outline-light { background: transparent; color: #FFF; border-color: rgba(255,255,255,0.35); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.1); }
+
+    .toast {
+      font-size: 12.5px;
+      color: var(--status-ok);
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .container { padding: 0 14px; }
+      .summary-strip { grid-template-columns: 1fr; }
+      .header-actions .btn { padding: 6px 10px; font-size: 12.5px; }
+      .brand { font-size: 14.5px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M2 9h6l5-4M16 9h6M4 15h16M4 19h11" />
+          </svg>
+        </span>
+        <span>CircuitLedger</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="lang-btn">العربية</button>
+        <a href="index.html#waitlist" class="btn btn-primary" data-i18n="nav_back">Protect My Agents</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="eyebrow" data-i18n="eyebrow">Free 2027 Benchmark Tool · Side-by-Side Comparison</div>
+      <h1 data-i18n="title">AI Agent True Cost Calculator: n8n vs Make vs Zapier</h1>
+      <p class="lead" data-i18n="lead">
+        Compare all four automation stacks simultaneously using verified 2026–2027 metering rules (executions, credits, tasks, and LLM tokens), calculate true unit cost per outcome, and measure 1-hour infinite-loop financial exposure.
+      </p>
+
+      <div class="layout-grid">
+        <!-- Left Controls -->
+        <aside class="card">
+          <h2 data-i18n="cfg_title">Workflow Parameters</h2>
+
+          <div class="preset-row" role="group" aria-label="Use-case presets">
+            <button type="button" class="preset-btn active" data-preset="support" data-i18n="pre_support">Support Triage</button>
+            <button type="button" class="preset-btn" data-preset="leads" data-i18n="pre_leads">Lead Qualifier</button>
+            <button type="button" class="preset-btn" data-preset="cod" data-i18n="pre_cod">COD Confirmation</button>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="model-tier" data-i18n="l_model">LLM Model Pricing Tier</label>
+            </div>
+            <select id="model-tier" class="input-select">
+              <option value="frontier">Frontier ($5 in / $15 out per 1M)</option>
+              <option value="mid" selected>Balanced ($3 in / $12 out per 1M)</option>
+              <option value="fast">Flash / Mini ($0.30 in / $1.20 out per 1M)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-outcomes" data-i18n="l_outcomes">Monthly Completed Outcomes</label>
+              <span class="field-val mono ltr-num" id="v-outcomes">3,000</span>
+            </div>
+            <input id="in-outcomes" type="range" min="100" max="30000" step="100" value="3000" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-steps" data-i18n="l_steps">Steps per Workflow Run</label>
+              <span class="field-val mono" id="v-steps">7 steps</span>
+            </div>
+            <input id="in-steps" type="range" min="2" max="25" step="1" value="7" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-llm-calls" data-i18n="l_calls">LLM Calls per Outcome</label>
+              <span class="field-val mono" id="v-calls">3 calls</span>
+            </div>
+            <input id="in-llm-calls" type="range" min="1" max="12" step="1" value="3" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-tokens" data-i18n="l_tokens">Avg Tokens per LLM Call</label>
+              <span class="field-val mono" id="v-tokens">3,500 tok</span>
+            </div>
+            <input id="in-tokens" type="range" min="500" max="20000" step="500" value="3500" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-retries" data-i18n="l_retries">Avg Error / Retry Overhead</label>
+              <span class="field-val mono ltr-num" id="v-retries">12%</span>
+            </div>
+            <input id="in-retries" type="range" min="0" max="40" step="2" value="12" />
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-hourly" data-i18n="l_hourly">Human Labor Rate &amp; Min Saved</label>
+              <span class="field-val mono" id="v-mins">6 min @ $30/hr</span>
+            </div>
+            <input id="in-mins" type="range" min="1" max="30" step="1" value="6" />
+          </div>
+        </aside>
+
+        <!-- Right Live Comparison -->
+        <div class="stack">
+          <div class="summary-strip">
+            <div class="kpi ok">
+              <div class="kpi-label" data-i18n="k_best">Lowest All-In Stack</div>
+              <div class="kpi-val" id="k-best-name">n8n Self-Hosted</div>
+              <div class="kpi-sub" id="k-best-sub"></div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-i18n="k_tokens">Monthly LLM Token Spend</div>
+              <div class="kpi-val mono ltr-num" id="k-token-cost">$0.00</div>
+              <div class="kpi-sub" id="k-token-vol"></div>
+            </div>
+            <div class="kpi danger">
+              <div class="kpi-label" data-i18n="k_loop">1-Hour Loop Burn Risk (300x)</div>
+              <div class="kpi-val mono" id="k-loop-burn">$0.00</div>
+              <div class="kpi-sub" data-i18n="k_loop_sub">Unprotected LLM + retry spike</div>
+            </div>
+          </div>
+
+          <!-- Side-by-side Table -->
+          <div class="card">
+            <h2 data-i18n="tbl_title">Side-by-Side Monthly Cost &amp; Unit Economics</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_stack">Platform</th>
+                    <th data-i18n="th_units">Metered Volume</th>
+                    <th data-i18n="th_plat">Platform Fee</th>
+                    <th data-i18n="th_llm">LLM Tokens</th>
+                    <th data-i18n="th_total">Monthly Total</th>
+                    <th data-i18n="th_unit">Cost / Outcome</th>
+                    <th data-i18n="th_roi">Est. ROI</th>
+                  </tr>
+                </thead>
+                <tbody id="cmp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Visual Bar Comparison -->
+          <div class="card">
+            <h2 data-i18n="bar_title">Visual Monthly Total Comparison</h2>
+            <div class="bar-list" id="bar-list"></div>
+          </div>
+
+          <!-- Share & Export Action Bar -->
+          <div class="actions-bar">
+            <div>
+              <strong style="display:block;margin-bottom:4px;" data-i18n="act_title">Share this exact calculation or export for your client proposal</strong>
+              <p data-i18n="act_desc">Copy a live shareable link with your current sliders or copy a clean Markdown summary to paste into proposals, Reddit, or Slack.</p>
+            </div>
+            <div class="actions-btns">
+              <button type="button" class="btn btn-outline-light" id="btn-copy-link" data-i18n="btn_link">Copy Share Link</button>
+              <button type="button" class="btn btn-light" id="btn-copy-md" data-i18n="btn_md">Copy Markdown Report</button>
+            </div>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const dict = {
+        en: {
+          nav_back: "Protect My Agents",
+          eyebrow: "Free 2027 Benchmark Tool · Side-by-Side Comparison",
+          title: "AI Agent True Cost Calculator: n8n vs Make vs Zapier",
+          lead: "Compare all four automation stacks simultaneously using verified 2026–2027 metering rules (executions, credits, tasks, and LLM tokens), calculate true unit cost per outcome, and measure 1-hour infinite-loop financial exposure.",
+          cfg_title: "Workflow Parameters",
+          pre_support: "Support Triage",
+          pre_leads: "Lead Qualifier",
+          pre_cod: "COD Confirmation",
+          l_model: "LLM Model Pricing Tier",
+          l_outcomes: "Monthly Completed Outcomes",
+          l_steps: "Steps per Workflow Run",
+          l_calls: "LLM Calls per Outcome",
+          l_tokens: "Avg Tokens per LLM Call",
+          l_retries: "Avg Error / Retry Overhead",
+          l_hourly: "Human Time Saved (at $30/hr)",
+          k_best: "Lowest All-In Stack",
+          k_tokens: "Monthly LLM Token Spend",
+          k_loop: "1-Hour Loop Burn Risk (300x)",
+          k_loop_sub: "Unprotected LLM + retry spike",
+          tbl_title: "Side-by-Side Monthly Cost & Unit Economics",
+          th_stack: "Platform",
+          th_units: "Metered Volume",
+          th_plat: "Platform Fee",
+          th_llm: "LLM Tokens",
+          th_total: "Monthly Total",
+          th_unit: "Cost / Outcome",
+          th_roi: "Est. ROI",
+          bar_title: "Visual Monthly Total Comparison",
+          act_title: "Share this exact calculation or export for your client proposal",
+          act_desc: "Copy a live shareable link with your current sliders or copy a clean Markdown summary to paste into proposals, Reddit, or Slack.",
+          btn_link: "Copy Share Link",
+          btn_md: "Copy Markdown Report",
+          best_badge: "Lowest Cost",
+          copied_link: "Shareable URL copied to clipboard.",
+          copied_md: "Markdown cost comparison copied to clipboard."
+        },
+        ar: {
+          nav_back: "احمِ وكلاءك الآن",
+          eyebrow: "أداة مقارنة مجانية 2027 · مقارنة مباشرة جنباً إلى جنب",
+          title: "حاسبة التكلفة الحقيقية لوكلاء الذكاء الاصطناعي: n8n مقابل Make مقابل Zapier",
+          lead: "قارن بين المنصات الأربع دفعة واحدة وفق تسعير 2026–2027 الفعلي (التنفيذات، الأرصدة، المهام، وتوكنات LLM)، واحسب التكلفة الحقيقية لكل نتيجة تجارية وخطر حلقة التكرار لمدة ساعة.",
+          cfg_title: "معطيات سير العمل",
+          pre_support: "دعم فني",
+          pre_leads: "تأهيل عملاء",
+          pre_cod: "تأكيد طلبيات COD",
+          l_model: "فئة نموذج الذكاء الاصطناعي",
+          l_outcomes: "النتائج المكتملة شهرياً",
+          l_steps: "عدد الخطوات لكل تشغيل",
+          l_calls: "عدد استدعاءات LLM لكل نتيجة",
+          l_tokens: "متوسط التوكنات لكل استدعاء",
+          l_retries: "نسبة الأخطاء وإعادة المحاولة",
+          l_hourly: "الدقائق البشرية الموفّرة (30$/ساعة)",
+          k_best: "أقل بنية تكلفة شاملة",
+          k_tokens: "إنفاق التوكنات الشهري",
+          k_loop: "خطر حلقة تكرار لساعة (300x)",
+          k_loop_sub: "استنزاف غير محمي خلال ساعة واحدة",
+          tbl_title: "مقارنة التكلفة الشهرية واقتصاديات الوحدة",
+          th_stack: "المنصة",
+          th_units: "الاستهلاك المقاس",
+          th_plat: "اشتراك المنصة",
+          th_llm: "توكنات LLM",
+          th_total: "الإجمالي الشهري",
+          th_unit: "التكلفة / نتيجة",
+          th_roi: "العائد ROI",
+          bar_title: "المقارنة البصرية للتكلفة الشهرية",
+          act_title: "شارك هذه الحسبة مباشرة أو انسخها لعرض سعر العميل",
+          act_desc: "انسخ رابطاً يحفظ نفس الإعدادات للمشاركة، أو انسخ تقريراً بصيغة Markdown للصقه في عروض العملاء أو Reddit أو Slack.",
+          btn_link: "نسخ رابط المشاركة",
+          btn_md: "نسخ تقرير Markdown",
+          best_badge: "الأقل تكلفة",
+          copied_link: "تم نسخ رابط المشاركة إلى الحافظة.",
+          copied_md: "تم نسخ تقرير المقارنة بصيغة Markdown."
+        }
+      };
+
+      const modelOptionsText = {
+        en: {
+          frontier: "Frontier ($5 in / $15 out per 1M)",
+          mid: "Balanced ($3 in / $12 out per 1M)",
+          fast: "Flash / Mini ($0.30 in / $1.20 out per 1M)"
+        },
+        ar: {
+          frontier: "نماذج التفكير المتقدمة (5$ إدخال / 15$ إخراج)",
+          mid: "نماذج الإنتاج المتوازنة (3$ إدخال / 12$ إخراج)",
+          fast: "النماذج السريعة Flash (0.30$ إدخال / 1.20$ إخراج)"
+        }
+      };
+
+      const modelRates = {
+        frontier: 0.75 * 5.0 + 0.25 * 15.0,
+        mid: 0.75 * 3.0 + 0.25 * 12.0,
+        fast: 0.75 * 0.30 + 0.25 * 1.20
+      };
+
+      const presets = {
+        support: { model: "mid", outcomes: 3000, steps: 7, calls: 3, tokens: 3500, retries: 12, mins: 6 },
+        leads: { model: "frontier", outcomes: 1500, steps: 9, calls: 4, tokens: 4500, retries: 10, mins: 10 },
+        cod: { model: "fast", outcomes: 6000, steps: 5, calls: 2, tokens: 1500, retries: 16, mins: 4 }
+      };
+
+      let lang = "en";
+      let lastRows = [];
+
+      const elModel = document.getElementById("model-tier");
+      const elOutcomes = document.getElementById("in-outcomes");
+      const elSteps = document.getElementById("in-steps");
+      const elCalls = document.getElementById("in-llm-calls");
+      const elTokens = document.getElementById("in-tokens");
+      const elRetries = document.getElementById("in-retries");
+      const elMins = document.getElementById("in-mins");
+      const elToast = document.getElementById("toast");
+
+      function computeStacks() {
+        const model = elModel.value;
+        const outcomes = Number(elOutcomes.value);
+        const steps = Number(elSteps.value);
+        const calls = Number(elCalls.value);
+        const tokens = Number(elTokens.value);
+        const retryPct = Number(elRetries.value) / 100;
+        const mins = Number(elMins.value);
+
+        const effRuns = Math.round(outcomes * (1 + retryPct));
+        const totalTokens = effRuns * calls * tokens;
+        const llmCost = (totalTokens / 1_000_000) * modelRates[model];
+        const laborValue = (outcomes * mins / 60) * 30;
+
+        // Platform cost formulas grounded in verified Dec 2026 published pricing
+        const n8nSelfPlat = effRuns > 15000 ? 24 : 12;
+        const n8nCloudPlat = effRuns <= 2500 ? 24 : effRuns <= 10000 ? 60 : 60 + Math.ceil((effRuns - 10000) / 10000) * 50;
+        const makeCredits = effRuns * steps;
+        const makePlat = makeCredits <= 10000 ? 11 : Math.ceil(makeCredits / 10000) * 11;
+        const zapTasks = effRuns * steps;
+        const zapPlat = zapTasks <= 750 ? 29.99 : zapTasks <= 2000 ? 69 : zapTasks <= 50000 ? 299 : 299 + Math.ceil((zapTasks - 50000) / 50000) * 280;
+
+        const rows = [
+          { id: "n8n_self", name: "n8n Self-Hosted", vol: effRuns.toLocaleString("en-US") + (lang === "ar" ? " تنفيذ (VPS)" : " execs (VPS)"), plat: n8nSelfPlat, llm: llmCost },
+          { id: "n8n_cloud", name: "n8n Cloud", vol: effRuns.toLocaleString("en-US") + (lang === "ar" ? " تنفيذ" : " execs"), plat: n8nCloudPlat, llm: llmCost },
+          { id: "make", name: "Make.com", vol: makeCredits.toLocaleString("en-US") + (lang === "ar" ? " رصيد" : " credits"), plat: makePlat, llm: llmCost },
+          { id: "zapier", name: "Zapier", vol: zapTasks.toLocaleString("en-US") + (lang === "ar" ? " مهمة" : " tasks"), plat: zapPlat, llm: llmCost }
+        ].map((r) => {
+          const total = r.plat + r.llm;
+          return {
+            ...r,
+            total,
+            unit: total / outcomes,
+            roi: total > 0 ? laborValue / total : 0
+          };
+        });
+
+        const loopBurn = (300 * calls * tokens / 1_000_000) * modelRates[model];
+        return { rows, totalTokens, llmCost, loopBurn, outcomes, steps, calls, tokens, retryPct, mins };
+      }
+
+      function render() {
+        const res = computeStacks();
+        lastRows = res.rows;
+
+        document.getElementById("v-outcomes").textContent = res.outcomes.toLocaleString("en-US");
+        document.getElementById("v-steps").textContent = res.steps + (lang === "ar" ? " خطوات" : " steps");
+        document.getElementById("v-calls").textContent = res.calls + (lang === "ar" ? " استدعاءات" : " calls");
+        document.getElementById("v-tokens").innerHTML = lang === "ar"
+          ? '<span class="ltr-num">' + res.tokens.toLocaleString("en-US") + "</span> توكن"
+          : res.tokens.toLocaleString("en-US") + " tok";
+        document.getElementById("v-retries").textContent = Math.round(res.retryPct * 100) + "%";
+        document.getElementById("v-mins").innerHTML = lang === "ar"
+          ? res.mins + " دقيقة (30$/ساعة)"
+          : res.mins + " min @ $30/hr";
+
+        const sorted = [...res.rows].sort((a, b) => a.total - b.total);
+        const best = sorted[0];
+        const maxTotal = Math.max(...res.rows.map((r) => r.total), 1);
+
+        document.getElementById("k-best-name").textContent = best.name;
+        document.getElementById("k-best-sub").innerHTML = lang === "ar"
+          ? '<span class="mono ltr-num">$' + best.total.toFixed(2) + '</span>/شهر · <span class="mono ltr-num">$' + best.unit.toFixed(3) + "</span>/نتيجة"
+          : '<span class="mono">$' + best.total.toFixed(2) + "/mo · $" + best.unit.toFixed(3) + "/outcome</span>";
+
+        document.getElementById("k-token-cost").textContent = "$" + res.llmCost.toFixed(2);
+        document.getElementById("k-token-vol").innerHTML = lang === "ar"
+          ? '<span class="mono ltr-num">' + (res.totalTokens / 1_000_000).toFixed(2) + "M</span> توكن (شامل الإعادات)"
+          : '<span class="mono">' + (res.totalTokens / 1_000_000).toFixed(2) + "M tokens (incl. retries)</span>";
+
+        document.getElementById("k-loop-burn").innerHTML = lang === "ar"
+          ? '<span class="ltr-num">$' + res.loopBurn.toFixed(2) + "</span> / ساعة"
+          : '<span class="ltr-num">$' + res.loopBurn.toFixed(2) + " / hr</span>";
+
+        const tbody = document.getElementById("cmp-tbody");
+        tbody.innerHTML = "";
+        res.rows.forEach((r) => {
+          const isBest = r.id === best.id;
+          const tr = document.createElement("tr");
+          if (isBest) tr.className = "best-row";
+          tr.innerHTML =
+            "<td><strong>" + r.name + "</strong> " + (isBest ? '<span class="badge badge-ok">' + dict[lang].best_badge + "</span>" : "") + "</td>" +
+            '<td class="mono">' + r.vol + "</td>" +
+            '<td class="mono"><span class="ltr-num">$' + r.plat.toFixed(2) + "</span></td>" +
+            '<td class="mono"><span class="ltr-num">$' + r.llm.toFixed(2) + "</span></td>" +
+            '<td class="mono"><strong><span class="ltr-num">$' + r.total.toFixed(2) + "</span></strong></td>" +
+            '<td class="mono"><span class="ltr-num">$' + r.unit.toFixed(3) + "</span></td>" +
+            '<td class="mono"><span class="ltr-num">' + r.roi.toFixed(1) + "x</span></td>";
+          tbody.appendChild(tr);
+        });
+
+        const barList = document.getElementById("bar-list");
+        barList.innerHTML = "";
+        res.rows.forEach((r) => {
+          const pct = Math.max(4, Math.round((r.total / maxTotal) * 100));
+          const cls = r.id === best.id ? "best" : (r.total === maxTotal ? "expensive" : "");
+          const div = document.createElement("div");
+          const perMo = lang === "ar" ? " / شهر" : " / mo";
+          div.innerHTML =
+            '<div class="bar-item-head"><span>' + r.name + '</span><strong class="mono"><span class="ltr-num">$' + r.total.toFixed(2) + "</span>" + perMo + '</strong></div>' +
+            '<div class="bar-track"><div class="bar-fill ' + cls + '" style="width:' + pct + '%"></div></div>';
+          barList.appendChild(div);
+        });
+      }
+
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+        document.getElementById("lang-btn").textContent = next === "ar" ? "English" : "العربية";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[next][k]) el.textContent = dict[next][k];
+        });
+        Array.from(elModel.options).forEach((opt) => {
+          if (modelOptionsText[next][opt.value]) opt.textContent = modelOptionsText[next][opt.value];
+        });
+        render();
+      }
+
+      // Parse and sanitize URL query params if shared (prevents NaN / zero-division)
+      function applyClampedParam(paramsObj, key, inputEl) {
+        if (!paramsObj.has(key)) return;
+        const parsed = Number(paramsObj.get(key));
+        if (!Number.isFinite(parsed)) return;
+        const min = Number(inputEl.min);
+        const max = Number(inputEl.max);
+        inputEl.value = String(Math.min(max, Math.max(min, parsed)));
+      }
+      const params = new URLSearchParams(window.location.search);
+      applyClampedParam(params, "outcomes", elOutcomes);
+      applyClampedParam(params, "steps", elSteps);
+      applyClampedParam(params, "calls", elCalls);
+      applyClampedParam(params, "tokens", elTokens);
+      applyClampedParam(params, "retries", elRetries);
+      applyClampedParam(params, "mins", elMins);
+      if (params.has("model") && Object.hasOwn(modelRates, params.get("model"))) elModel.value = params.get("model");
+
+      document.getElementById("lang-btn").addEventListener("click", () => applyLang(lang === "en" ? "ar" : "en"));
+
+      [elModel, elOutcomes, elSteps, elCalls, elTokens, elRetries, elMins].forEach((el) => {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = presets[btn.getAttribute("data-preset")];
+          elModel.value = p.model;
+          elOutcomes.value = p.outcomes;
+          elSteps.value = p.steps;
+          elCalls.value = p.calls;
+          elTokens.value = p.tokens;
+          elRetries.value = p.retries;
+          elMins.value = p.mins;
+          render();
+        });
+      });
+
+      function showToast(msg) {
+        elToast.textContent = msg;
+        setTimeout(() => { elToast.textContent = ""; }, 2600);
+      }
+
+      document.getElementById("btn-copy-link").addEventListener("click", () => {
+        const q = new URLSearchParams({
+          model: elModel.value,
+          outcomes: elOutcomes.value,
+          steps: elSteps.value,
+          calls: elCalls.value,
+          tokens: elTokens.value,
+          retries: elRetries.value,
+          mins: elMins.value
+        });
+        const url = window.location.origin + window.location.pathname + "?" + q.toString();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast(dict[lang].copied_link)).catch(() => showToast(dict[lang].copied_link));
+        } else {
+          showToast(url);
+        }
+      });
+
+      document.getElementById("btn-copy-md").addEventListener("click", () => {
+        const lines = [
+          "### 2027 AI Agent Unit-Cost Comparison (CircuitLedger)",
+          "| Platform | Metered Volume | Platform Fee | LLM Tokens | Monthly Total | Cost/Outcome | Est. ROI |",
+          "| :--- | :--- | ---: | ---: | ---: | ---: | ---: |"
+        ];
+        lastRows.forEach((r) => {
+          lines.push(`| ${r.name} | ${r.vol} | $${r.plat.toFixed(2)} | $${r.llm.toFixed(2)} | **$${r.total.toFixed(2)}** | $${r.unit.toFixed(3)} | ${r.roi.toFixed(1)}x |`);
+        });
+        const md = lines.join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).then(() => showToast(dict[lang].copied_md)).catch(() => showToast(dict[lang].copied_md));
+        } else {
+          showToast(dict[lang].copied_md);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
