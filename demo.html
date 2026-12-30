@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CircuitLedger — Interactive Control Room &amp; Live Proxy Tester</title>
+  <meta name="description" content="Test CircuitLedger's Zero-Payload AI Agent Circuit Breaker in instant sandbox mode or connect your live Cloudflare Workers Edge Proxy." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2942'/%3E%3Cpath d='M5 12h7l6-4M20 12h7M7 19h18M7 24h12' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%235EEAD4'/%3E%3Ccircle cx='20' cy='12' r='1.8' fill='%235EEAD4'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-page: #FAFAF8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2F3F0;
+      --bg-dark: #11161D;
+      --bg-dark-surface: #1A212B;
+      --border: #E5E5E0;
+      --border-strong: #D1D5DB;
+      --navy: #0F2942;
+      --navy-hover: #1A3C5E;
+      --ok: #0F766E;
+      --ok-bg: #ECFDF5;
+      --warn: #B45309;
+      --warn-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --text: #14181F;
+      --muted: #556070;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Arabic", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(15, 41, 66, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 41, 66, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; background: var(--bg-page); color: var(--text); font-family: var(--sans); font-size: 14.5px; line-height: 1.55; }
+    a { color: var(--navy); text-decoration: none; }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 250, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; min-height: 62px; padding: 8px 0; flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 17px; color: var(--navy); }
+    .brand-sub { font-size: 11.5px; font-weight: 700; color: var(--ok); background: var(--ok-bg); padding: 2px 8px; border-radius: 999px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: var(--r-sm); border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--text); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: background 0.14s, border-color 0.14s, opacity 0.14s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #FFF; border-color: var(--navy); }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-hover); }
+    .btn-ok { background: var(--ok); color: #FFF; border-color: var(--ok); }
+    .btn-ok:hover:not(:disabled) { background: #115E59; }
+    .btn-danger { background: var(--danger); color: #FFF; border-color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: #B91C1C; }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+
+    main { padding: 26px 0 64px; }
+
+    .hero-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .hero-head h1 { margin: 0 0 4px; font-size: 24px; color: var(--navy); letter-spacing: -0.02em; }
+    .hero-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 680px; }
+
+    /* Mode Switcher */
+    .mode-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
+    }
+    .seg {
+      display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 4px; gap: 4px; max-width: 100%; overflow-x: auto;
+    }
+    .seg-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .seg-btn.active { background: var(--bg-surface); color: var(--navy); box-shadow: var(--shadow-xs); }
+
+    .banner {
+      padding: 11px 15px; border-radius: var(--r-md); margin-bottom: 20px;
+      font-size: 13px; font-weight: 600; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 8px;
+      border: 1px solid #A7F3D0; background: var(--ok-bg); color: var(--ok);
+    }
+    .banner.warn { border-color: #FDE68A; background: var(--warn-bg); color: var(--warn); }
+    .banner.err { border-color: #FECACA; background: var(--danger-bg); color: var(--danger); }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 22px; }
+    .grid-2 > * { min-width: 0; max-width: 100%; }
+
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 20px; box-shadow: var(--shadow-xs);
+      min-width: 0; max-width: 100%;
+    }
+    .card-title { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .agent-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .agent-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; word-break: break-word; }
+
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); }
+    .pill-danger { background: var(--danger-bg); color: var(--danger); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .metrics > * { min-width: 0; }
+    .m-box { background: var(--bg-page); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .m-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .m-val { font-size: 14px; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .reason {
+      margin-top: 12px; padding: 9px 11px; border-radius: 7px;
+      background: var(--danger-bg); color: var(--danger);
+      border: 1px solid #FECACA; font-size: 12.5px; font-weight: 600; word-break: break-word;
+    }
+
+    /* Forms (Live Proxy Mode) */
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
+    .form-grid > * { min-width: 0; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    .input, .select, .textarea {
+      width: 100%; max-width: 100%; padding: 9px 11px; border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text);
+      font-family: inherit; font-size: 13.5px;
+    }
+    .input.mono, .textarea.mono { font-family: var(--mono); font-size: 12.5px; direction: ltr; text-align: left; }
+    .hint { font-size: 12px; color: var(--muted); }
+
+    /* Code / Response Viewer */
+    .code-panel { background: var(--bg-dark); border-radius: var(--r-md); overflow: hidden; margin-top: 14px; }
+    .code-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 12px; background: var(--bg-dark-surface); color: #94A3B8; font-size: 12px;
+    }
+    .code-pre {
+      margin: 0; padding: 13px; color: #E2E8F0; font-family: var(--mono); font-size: 12px;
+      line-height: 1.55; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+      direction: ltr; text-align: left; max-height: 280px; overflow-y: auto;
+    }
+
+    /* Audit Table */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 640px; }
+    th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-page); color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 700; }
+    html[dir="rtl"] th { text-transform: none; }
+    tr:last-child td { border-bottom: 0; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 820px) {
+      .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .brand-sub { display: none; }
+      .metrics { grid-template-columns: 1fr; }
+      .m-val { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="#0F2942"/>
+          <path d="M5 12h7l6-4M20 12h7M7 19h18M7 24h12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <circle cx="12" cy="12" r="1.8" fill="#5EEAD4"/>
+          <circle cx="20" cy="12" r="1.8" fill="#5EEAD4"/>
+        </svg>
+        <span>CircuitLedger</span>
+        <span class="brand-sub" data-i18n="badge">Control Room</span>
+      </a>
+      <div class="top-actions">
+        <a href="index.html" class="btn btn-sm" data-i18n="nav_home">Landing Page</a>
+        <a href="calculator.html" class="btn btn-sm" data-i18n="nav_calc">Calculator</a>
+        <button type="button" class="btn btn-sm" id="btn-lang">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-head">
+      <div>
+        <h1 data-i18n="title">Edge Proxy Control Room &amp; Live Tester</h1>
+        <p data-i18n="subtitle">Test CircuitLedger's Zero-Payload SHA-256 loop guard and emergency kill-switch instantly in your browser, or connect your real Cloudflare Workers Edge Proxy.</p>
+      </div>
+      <div class="btn-row">
+        <a href="https://github.com/houcinearabi156-blip/circuitledger-proxy" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-i18n="btn_repo">Open-Source Proxy Repo</a>
+      </div>
+    </div>
+
+    <div class="mode-bar">
+      <div class="seg" role="tablist">
+        <button type="button" class="seg-btn active" id="tab-sandbox" data-mode="sandbox" data-i18n="mode_sandbox">1. Interactive Sandbox (Instant)</button>
+        <button type="button" class="seg-btn" id="tab-live" data-mode="live" data-i18n="mode_live">2. Connect Real Cloudflare Proxy</button>
+      </div>
+      <div class="btn-row" id="sandbox-top-btns">
+        <button type="button" class="btn btn-sm" id="btn-verify" data-i18n="btn_verify">Verify SHA-256 Chain</button>
+        <button type="button" class="btn btn-sm" id="btn-reset" data-i18n="btn_reset">Reset Sandbox</button>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         MODE 1: INTERACTIVE SANDBOX (Real WebCrypto SHA-256 in browser)
+         ================================================================ -->
+    <section id="panel-sandbox">
+      <div class="banner" id="sb-banner">
+        <span id="sb-integrity">SHA-256 Audit Chain Verified (0 tamper-evident entries)</span>
+        <span class="mono ltr-num" id="sb-mode-pill">SANDBOX · REAL WEBCRYPTO SHA-256</span>
+      </div>
+
+      <div class="grid-2" id="sb-agents-grid"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="audit_title">Immutable Hash-Chained Audit Log (Zero Prompt Payloads Stored)</span>
+          <span class="mono ltr-num" style="font-size:12px;color:var(--muted);" id="sb-audit-count">0 entries</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-i18n="th_action">Action</th>
+                <th data-i18n="th_agent">Agent</th>
+                <th data-i18n="th_status">Status</th>
+                <th data-i18n="th_cost">Cost (USD)</th>
+                <th data-i18n="th_phash">Prompt Hash</th>
+                <th data-i18n="th_chash">Chain Hash</th>
+              </tr>
+            </thead>
+            <tbody id="sb-audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MODE 2: LIVE CLOUDFLARE WORKER PROXY TESTER
+         ================================================================ -->
+    <section id="panel-live" class="hidden">
+      <div class="banner warn" id="live-banner">
+        <span id="live-status-text" data-i18n="live_wait">Paste your deployed Cloudflare Worker URL below and click "Check Health" to test real live circuit-breaking.</span>
+        <span class="mono ltr-num" id="live-store-badge">NOT CONNECTED</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Connection & Test Request Form -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="live_cfg_title">Live Edge Proxy Connection</span>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-live-health" data-i18n="btn_health">Check /health</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="live-url" data-i18n="lbl_worker_url">Cloudflare Worker URL</label>
+              <input id="live-url" class="input mono" type="url" placeholder="https://circuitledger-edge-proxy.your-name.workers.dev" />
+            </div>
+
+            <div class="field">
+              <label for="live-agent-key" data-i18n="lbl_agent_key">Agent Key (X-CL-Agent-Key)</label>
+              <input id="live-agent-key" class="input mono" type="text" value="cl_live_test_01" />
+            </div>
+
+            <div class="field">
+              <label for="live-provider" data-i18n="lbl_provider">Target Route</label>
+              <select id="live-provider" class="select">
+                <option value="echo">/v1/echo (Zero-Cost Live Test — No LLM Key Needed)</option>
+                <option value="openai">/v1/openai (Real OpenAI Pass-Through)</option>
+                <option value="gemini">/v1/gemini (Real Gemini OpenAI-Compat)</option>
+                <option value="openrouter">/v1/openrouter (Real OpenRouter)</option>
+                <option value="anthropic">/v1/anthropic (Real Anthropic Claude)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="live-model" data-i18n="lbl_model">Model Name</label>
+              <input id="live-model" class="input mono" type="text" value="gpt-4o-mini" />
+            </div>
+
+            <div class="field">
+              <label for="live-admin-token" data-i18n="lbl_admin_token">Admin Token (Optional)</label>
+              <input id="live-admin-token" class="input mono" type="password" placeholder="Only if CIRCUITLEDGER_ADMIN_TOKEN is set" />
+            </div>
+
+            <div class="field full hidden" id="wrap-provider-key">
+              <label for="live-provider-key" data-i18n="lbl_api_key">Provider API Key (Pass-Through only — never saved)</label>
+              <input id="live-provider-key" class="input mono" type="password" placeholder="sk-... / AIza... (stays in browser RAM only)" />
+            </div>
+
+            <div class="field full">
+              <label for="live-prompt" data-i18n="lbl_prompt">Test Prompt Message</label>
+              <textarea id="live-prompt" class="textarea" rows="2">Confirm Cash-on-Delivery order #402 for Algiers customer in one short sentence.</textarea>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-live-send" data-i18n="btn_live_send">Send 1 Real Request</button>
+            <button type="button" class="btn" id="btn-live-loop" data-i18n="btn_live_loop">Fire 5x Real Loop Attack</button>
+          </div>
+        </div>
+
+        <!-- Live Remote Telemetry & Kill-Switch -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="live_tel_title">Live Worker Telemetry &amp; Remote Kill-Switch</span>
+            <span class="pill pill-warn" id="live-pill">IDLE</span>
+          </div>
+
+          <div class="metrics">
+            <div class="m-box">
+              <div class="m-label" data-i18n="m_spend">Hourly Spend / Cap</div>
+              <div class="m-val mono ltr-num" id="live-m-spend">$0.0000 / $15</div>
+            </div>
+            <div class="m-box">
+              <div class="m-label" data-i18n="m_reqs">Passed / Blocked</div>
+              <div class="m-val mono ltr-num" id="live-m-reqs">0 / 0</div>
+            </div>
+            <div class="m-box">
+              <div class="m-label" data-i18n="m_last">Last HTTP Status</div>
+              <div class="m-val mono ltr-num" id="live-m-status">—</div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-danger btn-sm" id="btn-live-kill" data-i18n="btn_kill">Remote Kill-Switch</button>
+            <button type="button" class="btn btn-ok btn-sm" id="btn-live-resume" data-i18n="btn_resume">Remote Resume</button>
+            <button type="button" class="btn btn-sm" id="btn-live-reset" data-i18n="btn_live_reset">Reset Agent Counters</button>
+          </div>
+
+          <div class="reason hidden" id="live-reason"></div>
+
+          <div class="code-panel">
+            <div class="code-bar">
+              <span data-i18n="resp_hdr">Live HTTP Response &amp; Headers</span>
+              <span class="mono ltr-num" id="live-latency">—</span>
+            </div>
+            <pre class="code-pre" id="live-output">// Click "Check /health" or "Send 1 Real Request" to see real responses from your Cloudflare Worker.</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-generated n8n / Make / curl snippet -->
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="snippet_title">Ready-to-Paste n8n / Make.com / curl Setup for Your Live Proxy</span>
+          <button type="button" class="btn btn-sm" id="btn-copy-snippet" data-i18n="btn_copy">Copy Snippet</button>
+        </div>
+        <div class="code-panel" style="margin-top:0;">
+          <div class="code-bar">
+            <span>n8n OpenAI Credential / Make HTTP Module / curl</span>
+            <span class="mono">Zero-Payload Pass-Through</span>
+          </div>
+          <pre class="code-pre" id="live-snippet"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function esc(val) {
+        return String(val ?? "").replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[ch]));
+      }
+
+      async function sha256Hex(str) {
+        const buf = new TextEncoder().encode(str);
+        const digest = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      /* =====================================================================
+         1. Bilingual Dictionary (EN / AR RTL)
+         ===================================================================== */
+      let lang = "en";
+      const dict = {
+        en: {
+          badge: "Control Room",
+          nav_home: "Landing Page",
+          nav_calc: "Calculator",
+          title: "Edge Proxy Control Room & Live Tester",
+          subtitle: "Test CircuitLedger's Zero-Payload SHA-256 loop guard and emergency kill-switch instantly in your browser, or connect your real Cloudflare Workers Edge Proxy.",
+          btn_repo: "Open-Source Proxy Repo",
+          mode_sandbox: "1. Interactive Sandbox (Instant)",
+          mode_live: "2. Connect Real Cloudflare Proxy",
+          btn_verify: "Verify SHA-256 Chain",
+          btn_reset: "Reset Sandbox",
+          audit_title: "Immutable Hash-Chained Audit Log (Zero Prompt Payloads Stored)",
+          th_action: "Action",
+          th_agent: "Agent",
+          th_status: "Status",
+          th_cost: "Cost (USD)",
+          th_phash: "Prompt Hash",
+          th_chash: "Chain Hash",
+          live_wait: 'Paste your deployed Cloudflare Worker URL below and click "Check /health" to test real live circuit-breaking.',
+          live_cfg_title: "Live Edge Proxy Connection",
+          btn_health: "Check /health",
+          lbl_worker_url: "Cloudflare Worker URL",
+          lbl_agent_key: "Agent Key (X-CL-Agent-Key)",
+          lbl_provider: "Target Route",
+          lbl_model: "Model Name",
+          lbl_admin_token: "Admin Token (Optional)",
+          lbl_api_key: "Provider API Key (Pass-Through only — never saved)",
+          lbl_prompt: "Test Prompt Message",
+          btn_live_send: "Send 1 Real Request",
+          btn_live_loop: "Fire 5x Real Loop Attack",
+          live_tel_title: "Live Worker Telemetry & Remote Kill-Switch",
+          m_spend: "Hourly Spend / Cap",
+          m_reqs: "Passed / Blocked",
+          m_last: "Last HTTP Status",
+          btn_kill: "Remote Kill-Switch",
+          btn_resume: "Remote Resume",
+          btn_live_reset: "Reset Agent Counters",
+          resp_hdr: "Live HTTP Response & Headers",
+          snippet_title: "Ready-to-Paste n8n / Make.com / curl Setup for Your Live Proxy",
+          btn_copy: "Copy Snippet",
+          copied: "Copied!",
+          sb_call: "Send Proxy Call",
+          sb_loop: "Fire 5x Loop Attack",
+          sb_kill: "Emergency Kill-Switch",
+          sb_resume: "Resume Circuit",
+          m_outcomes: "Outcomes / Unit Cost",
+          m_ok_blk: "OK / Blocked",
+          status_active: "ACTIVE",
+          status_killed: "TRIPPED / KILLED"
+        },
+        ar: {
+          badge: "غرفة التحكم",
+          nav_home: "الصفحة الرئيسية",
+          nav_calc: "الحاسبة",
+          title: "غرفة التحكم واختبار البروكسي الحيّ",
+          subtitle: "جرّب قاطع الميزانية وحماية التكرار بـ SHA-256 وزر الإيقاف الفوري مباشرة في متصفحك، أو اربط رابط Cloudflare Workers الحقيقي لاختباره فعلياً.",
+          btn_repo: "مستودع البروكسي مفتوح المصدر",
+          mode_sandbox: "1. غرفة التجربة الفورية (Sandbox)",
+          mode_live: "2. ربط بروكسي Cloudflare الحقيقي",
+          btn_verify: "فحص سلسلة SHA-256",
+          btn_reset: "إعادة الضبط",
+          audit_title: "سجل التدقيق المشفّر (Zero-Payload — لا تُخزّن رسائل العملاء)",
+          th_action: "العملية",
+          th_agent: "الوكيل",
+          th_status: "الحالة",
+          th_cost: "التكلفة ($)",
+          th_phash: "بصمة الطلب",
+          th_chash: "بصمة السلسلة",
+          live_wait: 'الصق رابط Cloudflare Worker الخاص بك بالأسفل واضغط "فحص الاتصال" لاختبار البروكسي الحقيقي.',
+          live_cfg_title: "إعداد الاتصال بالبروكسي الحقيقي",
+          btn_health: "فحص الاتصال /health",
+          lbl_worker_url: "رابط Cloudflare Worker",
+          lbl_agent_key: "مفتاح الوكيل (X-CL-Agent-Key)",
+          lbl_provider: "المسار المستهدف",
+          lbl_model: "اسم النموذج (Model)",
+          lbl_admin_token: "رمز الإدارة (اختياري)",
+          lbl_api_key: "مفتاح مزود الذكاء الاصطناعي (يمر مباشرة ولا يُحفظ)",
+          lbl_prompt: "رسالة الاختبار",
+          btn_live_send: "إرسال طلب حقيقي واحد",
+          btn_live_loop: "إطلاق هجوم تكرار 5× حقيقي",
+          live_tel_title: "العداد الحيّ وزر الإيقاف عن بُعد",
+          m_spend: "صرف الساعة / السقف",
+          m_reqs: "مرّ / محجوب",
+          m_last: "آخر كود HTTP",
+          btn_kill: "إيقاف طوارئ عن بُعد",
+          btn_resume: "إعادة تشغيل القاطع",
+          btn_live_reset: "تصفير عداد الوكيل",
+          resp_hdr: "الرد الحقيقي وترويسات البروكسي",
+          snippet_title: "إعداد جاهز للنسخ في n8n وMake.com وcurl",
+          btn_copy: "نسخ الكود",
+          copied: "تم النسخ!",
+          sb_call: "إرسال طلب بروكسي",
+          sb_loop: "هجوم تكرار 5×",
+          sb_kill: "إيقاف طوارئ (Kill)",
+          sb_resume: "إعادة تشغيل القاطع",
+          m_outcomes: "النتائج / تكلفة النتيجة",
+          m_ok_blk: "ناجح / محجوب",
+          status_active: "نشط",
+          status_killed: "مفصول / متوقف"
+        }
+      };
+
+      function t(k) {
+        return dict[lang][k] || dict.en[k] || k;
+      }
+
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.getElementById("btn-lang").textContent = lang === "ar" ? "EN" : "العربية";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[lang][key]) el.textContent = dict[lang][key];
+        });
+        renderSandbox();
+      }
+
+      document.getElementById("btn-lang").addEventListener("click", () => {
+        lang = lang === "en" ? "ar" : "en";
+        applyLang();
+      });
+
+      /* =====================================================================
+         2. Mode Switcher (Sandbox vs Live Cloudflare Proxy)
+         ===================================================================== */
+      const panelSandbox = document.getElementById("panel-sandbox");
+      const panelLive = document.getElementById("panel-live");
+      const sbTopBtns = document.getElementById("sandbox-top-btns");
+
+      function setMode(mode) {
+        document.querySelectorAll(".seg-btn").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-mode") === mode);
+        });
+        panelSandbox.classList.toggle("hidden", mode !== "sandbox");
+        sbTopBtns.classList.toggle("hidden", mode !== "sandbox");
+        panelLive.classList.toggle("hidden", mode !== "live");
+      }
+
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setMode(btn.getAttribute("data-mode")));
+      });
+
+      /* =====================================================================
+         3. Interactive Sandbox Engine (Real WebCrypto SHA-256 Chain)
+         ===================================================================== */
+      let sbState;
+
+      function createInitialSandbox() {
+        return {
+          seq: 0,
+          prevHash: "GENESIS_CIRCUITLEDGER_2027",
+          audit: [],
+          agents: [
+            {
+              id: "ag_support",
+              name: "Support Triage Agent",
+              client: "Atlas Commerce",
+              platform: "Make.com",
+              keyMasked: "cl_live_..._support",
+              hourlyCapUsd: 0.15,
+              hourlySpendUsd: 0,
+              outcomes: 0,
+              totalReqs: 0,
+              blockedReqs: 0,
+              killed: false,
+              reason: null,
+              loopHashes: {}
+            },
+            {
+              id: "ag_cod_dz",
+              name: "COD Order Confirmer",
+              client: "Casbah Store DZ",
+              platform: "n8n Self-Hosted",
+              keyMasked: "cl_live_..._cod_dz",
+              hourlyCapUsd: 0.05,
+              hourlySpendUsd: 0,
+              outcomes: 0,
+              totalReqs: 0,
+              blockedReqs: 0,
+              killed: false,
+              reason: null,
+              loopHashes: {}
+            }
+          ]
+        };
+      }
+
+      async function appendAudit(entry) {
+        sbState.seq += 1;
+        const record = {
+          seq: sbState.seq,
+          ts: new Date().toISOString(),
+          prev_hash: sbState.prevHash,
+          ...entry
+        };
+        const entryHash = await sha256Hex(JSON.stringify(record));
+        record.entry_hash = entryHash;
+        sbState.prevHash = entryHash;
+        sbState.audit.unshift(record);
+        if (sbState.audit.length > 50) sbState.audit.pop();
+      }
+
+      async function verifySandboxChain() {
+        const chronological = [...sbState.audit].reverse();
+        let expectedPrev = chronological.length > 0 ? chronological[0].prev_hash : "GENESIS_CIRCUITLEDGER_2027";
+        for (const row of chronological) {
+          const { entry_hash, ...rest } = row;
+          const recomputed = await sha256Hex(JSON.stringify(rest));
+          if (row.prev_hash !== expectedPrev || recomputed !== entry_hash) {
+            return { valid: false, brokenAt: row.seq, total: sbState.seq };
+          }
+          expectedPrev = entry_hash;
+        }
+        return { valid: true, total: sbState.seq };
+      }
+
+      async function runSandboxCall(agent, rawPayload) {
+        const promptHash = (await sha256Hex(agent.id + "|" + rawPayload)).slice(0, 16);
+
+        if (agent.killed) {
+          agent.blockedReqs += 1;
+          await appendAudit({ action: "PROXY_BLOCKED", agent_id: agent.id, status: 403, cost_usd: 0, prompt_hash: promptHash, reason: agent.reason });
+          return 403;
+        }
+        if (agent.hourlySpendUsd >= agent.hourlyCapUsd) {
+          agent.killed = true;
+          agent.reason = "HOURLY_BUDGET_EXCEEDED ($" + agent.hourlySpendUsd.toFixed(4) + " >= $" + agent.hourlyCapUsd + ")";
+          agent.blockedReqs += 1;
+          await appendAudit({ action: "CIRCUIT_TRIPPED", agent_id: agent.id, status: 429, cost_usd: 0, prompt_hash: promptHash, reason: agent.reason });
+          return 429;
+        }
+
+        const now = Date.now();
+        const prev = (agent.loopHashes[promptHash] || []).filter((ts) => now - ts < 60000);
+        prev.push(now);
+        agent.loopHashes[promptHash] = prev;
+
+        if (prev.length >= 5) {
+          agent.killed = true;
+          agent.reason = "INFINITE_LOOP_DETECTED (5 identical SHA-256 hashes in 60s)";
+          agent.blockedReqs += 1;
+          await appendAudit({ action: "CIRCUIT_TRIPPED", agent_id: agent.id, status: 429, cost_usd: 0, prompt_hash: promptHash, reason: agent.reason });
+          return 429;
+        }
+
+        const cost = agent.id === "ag_cod_dz" ? 0.0086 : 0.0064;
+        agent.hourlySpendUsd += cost;
+        agent.totalReqs += 1;
+        agent.outcomes += 1;
+        await appendAudit({ action: "PROXY_PASS", agent_id: agent.id, status: 200, cost_usd: cost, prompt_hash: promptHash, reason: null });
+        return 200;
+      }
+
+      async function renderSandbox() {
+        const check = await verifySandboxChain();
+        const banner = document.getElementById("sb-banner");
+        banner.className = "banner" + (check.valid ? "" : " err");
+        document.getElementById("sb-integrity").textContent = check.valid
+          ? (lang === "ar"
+            ? "سلسلة التدقيق SHA-256 سليمة وموثّقة (" + check.total + " سجلات مقاومة للتلاعب)"
+            : "SHA-256 Audit Chain Verified (" + check.total + " tamper-evident entries)")
+          : "AUDIT CHAIN TAMPER DETECTED at #" + check.brokenAt;
+
+        const grid = document.getElementById("sb-agents-grid");
+        grid.innerHTML = "";
+        sbState.agents.forEach((a) => {
+          const unitCost = a.outcomes > 0 ? a.hourlySpendUsd / a.outcomes : 0;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="agent-head">
+              <div>
+                <strong style="color:var(--navy);font-size:15.5px;">${esc(a.name)}</strong>
+                <div class="agent-meta">${esc(a.client)} · <span class="mono">${esc(a.platform)}</span> · <span class="mono">${esc(a.keyMasked)}</span></div>
+              </div>
+              <span class="pill ${a.killed ? "pill-danger" : "pill-ok"}">${esc(a.killed ? t("status_killed") : t("status_active"))}</span>
+            </div>
+            <div class="metrics">
+              <div class="m-box"><div class="m-label">${esc(t("m_spend"))}</div><div class="m-val mono ltr-num">$${a.hourlySpendUsd.toFixed(4)} / $${a.hourlyCapUsd}</div></div>
+              <div class="m-box"><div class="m-label">${esc(t("m_outcomes"))}</div><div class="m-val mono ltr-num">${a.outcomes} / $${unitCost.toFixed(4)}</div></div>
+              <div class="m-box"><div class="m-label">${esc(t("m_ok_blk"))}</div><div class="m-val mono ltr-num">${a.totalReqs} / ${a.blockedReqs}</div></div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" data-sb-act="normal" data-id="${esc(a.id)}">${esc(t("sb_call"))}</button>
+              <button type="button" class="btn btn-sm" data-sb-act="loop" data-id="${esc(a.id)}">${esc(t("sb_loop"))}</button>
+              <button type="button" class="btn btn-sm ${a.killed ? "btn-ok" : "btn-danger"}" data-sb-act="toggle" data-id="${esc(a.id)}">${esc(a.killed ? t("sb_resume") : t("sb_kill"))}</button>
+            </div>
+            ${a.reason ? `<div class="reason ltr-num">${esc(a.reason)}</div>` : ""}
+          `;
+          grid.appendChild(card);
+        });
+
+        document.getElementById("sb-audit-count").textContent = sbState.seq + (lang === "ar" ? " سجل" : " entries");
+        const tbody = document.getElementById("sb-audit-tbody");
+        tbody.innerHTML = "";
+        sbState.audit.forEach((row) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class="mono">${esc(row.seq)}</td>
+            <td class="mono"><strong>${esc(row.action)}</strong>${row.reason ? "<br><span style='color:var(--muted)'>" + esc(row.reason) + "</span>" : ""}</td>
+            <td class="mono">${esc(row.agent_id)}</td>
+            <td class="mono">${esc(row.status)}</td>
+            <td class="mono ltr-num">$${Number(row.cost_usd).toFixed(5)}</td>
+            <td class="mono">${esc(row.prompt_hash || "—")}</td>
+            <td class="mono">${esc(row.entry_hash.slice(0, 14))}...</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("sb-agents-grid").addEventListener("click", async (ev) => {
+        const btn = ev.target.closest("button[data-sb-act]");
+        if (!btn || btn.disabled) return;
+        const act = btn.getAttribute("data-sb-act");
+        const id = btn.getAttribute("data-id");
+        const agent = sbState.agents.find((x) => x.id === id);
+        if (!agent) return;
+        btn.disabled = true;
+        try {
+          if (act === "normal") {
+            await runSandboxCall(agent, JSON.stringify({ model: "gpt-4o", msg: "Order #" + Math.floor(Math.random() * 9000 + 1000) + "-" + Date.now() }));
+          } else if (act === "loop") {
+            const stuckPayload = JSON.stringify({ model: "gpt-4o", msg: "STUCK_WEBHOOK_RETRY_ID_9912" });
+            for (let i = 0; i < 5; i++) {
+              await runSandboxCall(agent, stuckPayload);
+            }
+          } else if (act === "toggle") {
+            if (agent.killed) {
+              agent.killed = false;
+              agent.reason = null;
+              agent.loopHashes = {};
+              await appendAudit({ action: "CIRCUIT_RESUMED", agent_id: agent.id, status: 200, cost_usd: 0, prompt_hash: null, reason: "MANUAL_RESUME" });
+            } else {
+              agent.killed = true;
+              agent.reason = "MANUAL_KILL_SWITCH";
+              await appendAudit({ action: "MANUAL_KILL", agent_id: agent.id, status: 403, cost_usd: 0, prompt_hash: null, reason: "MANUAL_KILL_SWITCH" });
+            }
+          }
+          await renderSandbox();
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("btn-verify").addEventListener("click", renderSandbox);
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        sbState = createInitialSandbox();
+        renderSandbox();
+      });
+
+      /* =====================================================================
+         4. Live Cloudflare Worker Proxy Tester
+         ===================================================================== */
+      const elUrl = document.getElementById("live-url");
+      const elKey = document.getElementById("live-agent-key");
+      const elProv = document.getElementById("live-provider");
+      const elModel = document.getElementById("live-model");
+      const elAdmin = document.getElementById("live-admin-token");
+      const elProvKey = document.getElementById("live-provider-key");
+      const elPrompt = document.getElementById("live-prompt");
+      const wrapProvKey = document.getElementById("wrap-provider-key");
+
+      // Restore only non-secret worker URL from localStorage for convenience
+      try {
+        const savedUrl = localStorage.getItem("cl_live_worker_url");
+        if (savedUrl) elUrl.value = savedUrl;
+      } catch (_e) {}
+
+      function getCleanBaseUrl() {
+        const raw = elUrl.value.trim().replace(/\/+$/, "");
+        if (!raw) return "";
+        if (!/^https?:\/\//i.test(raw)) return "https://" + raw;
+        return raw;
+      }
+
+      function updateSnippet() {
+        const base = getCleanBaseUrl() || "https://circuitledger-edge-proxy.your-name.workers.dev";
+        const key = elKey.value.trim() || "cl_live_test_01";
+        const prov = elProv.value;
+        const model = elModel.value.trim() || "gpt-4o-mini";
+        const path = prov === "echo" ? "/v1/echo" : (prov === "anthropic" ? "/v1/anthropic/messages" : `/v1/${prov}/chat/completions`);
+
+        const snippet = [
+          `# 1) n8n / Make.com Base URL:`,
+          `Base URL : ${base}/v1/${prov === "echo" ? "openai" : prov}`,
+          `Header   : X-CL-Agent-Key: ${key}`,
+          ``,
+          `# 2) Test directly from terminal (curl):`,
+          `curl -X POST "${base}${path}" \\`,
+          `  -H "Content-Type: application/json" \\`,
+          `  -H "X-CL-Agent-Key: ${key}" \\`,
+          prov === "echo" ? "" : (prov === "anthropic" ? `  -H "x-api-key: $ANTHROPIC_API_KEY" \\` : `  -H "Authorization: Bearer $PROVIDER_API_KEY" \\`),
+          `  -d '{"model":"${model}","messages":[{"role":"user","content":"Hello from CircuitLedger"}]}'`
+        ].filter(Boolean).join("\n");
+
+        document.getElementById("live-snippet").textContent = snippet;
+      }
+
+      function syncProviderUi() {
+        const prov = elProv.value;
+        wrapProvKey.classList.toggle("hidden", prov === "echo");
+        if (prov === "gemini" && elModel.value === "gpt-4o-mini") elModel.value = "gemini-2.5-flash";
+        if (prov === "anthropic" && elModel.value === "gpt-4o-mini") elModel.value = "claude-3-5-sonnet-latest";
+        if ((prov === "openai" || prov === "echo") && !elModel.value.trim()) elModel.value = "gpt-4o-mini";
+        updateSnippet();
+      }
+
+      elProv.addEventListener("change", syncProviderUi);
+      elUrl.addEventListener("input", () => {
+        try { localStorage.setItem("cl_live_worker_url", elUrl.value.trim()); } catch (_e) {}
+        updateSnippet();
+      });
+      elKey.addEventListener("input", updateSnippet);
+      elModel.addEventListener("input", updateSnippet);
+
+      function setLiveBanner(type, text, badge) {
+        const b = document.getElementById("live-banner");
+        b.className = "banner" + (type === "ok" ? "" : (type === "err" ? " err" : " warn"));
+        document.getElementById("live-status-text").textContent = text;
+        if (badge) document.getElementById("live-store-badge").textContent = badge;
+      }
+
+      function adminHeaders() {
+        const h = { "Content-Type": "application/json" };
+        const tok = elAdmin.value.trim();
+        if (tok) h["X-CL-Admin-Token"] = tok;
+        return h;
+      }
+
+      async function refreshLiveAgent() {
+        const base = getCleanBaseUrl();
+        const key = elKey.value.trim();
+        if (!base || !key) return;
+        try {
+          const res = await fetch(`${base}/api/agent?key=${encodeURIComponent(key)}`, { headers: adminHeaders() });
+          if (!res.ok) return;
+          const data = await res.json();
+          document.getElementById("live-m-spend").textContent = `$${Number(data.hourly_spend_usd || 0).toFixed(4)} / $${data.hourly_cap_usd}`;
+          document.getElementById("live-m-reqs").textContent = `${data.requests_this_hour} / ${data.blocked_this_hour}`;
+          const pill = document.getElementById("live-pill");
+          pill.className = "pill " + (data.killed ? "pill-danger" : "pill-ok");
+          pill.textContent = data.killed ? t("status_killed") : t("status_active");
+          const reasonBox = document.getElementById("live-reason");
+          if (data.tripped_reason) {
+            reasonBox.textContent = data.tripped_reason;
+            reasonBox.classList.remove("hidden");
+          } else {
+            reasonBox.classList.add("hidden");
+          }
+        } catch (_err) {}
+      }
+
+      document.getElementById("btn-live-health").addEventListener("click", async () => {
+        const base = getCleanBaseUrl();
+        if (!base) {
+          setLiveBanner("err", lang === "ar" ? "يرجى لصق رابط Cloudflare Worker أولاً." : "Please paste your Cloudflare Worker URL first.");
+          return;
+        }
+        const t0 = performance.now();
+        try {
+          const res = await fetch(`${base}/health`);
+          const data = await res.json();
+          const ms = Math.round(performance.now() - t0);
+          document.getElementById("live-latency").textContent = ms + " ms";
+          document.getElementById("live-m-status").textContent = "HTTP " + res.status;
+          document.getElementById("live-output").textContent = JSON.stringify(data, null, 2);
+          if (res.ok && data.ok) {
+            setLiveBanner("ok", lang === "ar" ? "متصل بالبروكسي الحقيقي بنجاح! جاهز للاختبار الحيّ." : "Connected to live CircuitLedger Edge Proxy! Ready for real requests.", String(data.store || "LIVE").toUpperCase());
+            await refreshLiveAgent();
+          } else {
+            setLiveBanner("err", "Unexpected response from /health (HTTP " + res.status + ")", "ERROR");
+          }
+        } catch (err) {
+          setLiveBanner("err", (lang === "ar" ? "تعذر الاتصال بالرابط: " : "Could not reach Worker URL: ") + err.message, "OFFLINE");
+        }
+      });
+
+      async function fireLiveProxyOnce(overrideContent) {
+        const base = getCleanBaseUrl();
+        const key = elKey.value.trim();
+        const prov = elProv.value;
+        const model = elModel.value.trim() || "gpt-4o-mini";
+        if (!base || !key) {
+          setLiveBanner("err", lang === "ar" ? "يرجى إدخال رابط البروكسي ومفتاح الوكيل." : "Please enter both Worker URL and Agent Key.");
+          return null;
+        }
+
+        const path = prov === "echo" ? "/v1/echo" : (prov === "anthropic" ? "/v1/anthropic/messages" : `/v1/${prov}/chat/completions`);
+        const headers = {
+          "Content-Type": "application/json",
+          "X-CL-Agent-Key": key
+        };
+        const apiKey = elProvKey.value.trim();
+        if (prov !== "echo" && apiKey) {
+          if (prov === "anthropic") {
+            headers["x-api-key"] = apiKey;
+            headers["anthropic-version"] = "2023-06-01";
+          } else {
+            headers["Authorization"] = "Bearer " + apiKey;
+          }
+        }
+
+        const content = overrideContent || (elPrompt.value.trim() + " [req:" + Date.now() + "]");
+        const payload = prov === "anthropic"
+          ? { model, max_tokens: 150, messages: [{ role: "user", content }] }
+          : { model, messages: [{ role: "user", content }] };
+
+        const t0 = performance.now();
+        const res = await fetch(base + path, { method: "POST", headers, body: JSON.stringify(payload) });
+        const ms = Math.round(performance.now() - t0);
+        const body = await res.json().catch(() => ({ raw: "non-json" }));
+        const clHeaders = {
+          "X-CL-Cost-USD": res.headers.get("X-CL-Cost-USD"),
+          "X-CL-Spent-USD": res.headers.get("X-CL-Spent-USD"),
+          "X-CL-Loop-Count": res.headers.get("X-CL-Loop-Count"),
+          "X-CL-Store": res.headers.get("X-CL-Store"),
+          "X-CL-Privacy": res.headers.get("X-CL-Privacy")
+        };
+
+        document.getElementById("live-latency").textContent = ms + " ms";
+        document.getElementById("live-m-status").textContent = "HTTP " + res.status;
+        document.getElementById("live-output").textContent = JSON.stringify({ http_status: res.status, proxy_headers: clHeaders, response: body }, null, 2);
+        return { status: res.status, body };
+      }
+
+      document.getElementById("btn-live-send").addEventListener("click", async (ev) => {
+        const btn = ev.currentTarget;
+        btn.disabled = true;
+        try {
+          const r = await fireLiveProxyOnce(null);
+          if (r) {
+            setLiveBanner(r.status === 200 ? "ok" : "err", r.status === 200 ? "HTTP 200 OK — Request forwarded & accounted" : `HTTP ${r.status} — ${r.body?.error || "Blocked"}`);
+            await refreshLiveAgent();
+          }
+        } catch (err) {
+          setLiveBanner("err", "Network error: " + err.message, "ERROR");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("btn-live-loop").addEventListener("click", async (ev) => {
+        const btn = ev.currentTarget;
+        btn.disabled = true;
+        try {
+          const identical = "STUCK_WEBHOOK_LOOP_TEST_" + Math.floor(Date.now() / 60000);
+          const statuses = [];
+          for (let i = 0; i < 5; i++) {
+            const r = await fireLiveProxyOnce(identical);
+            if (!r) break;
+            statuses.push(r.status);
+          }
+          const tripped = statuses.includes(429) || statuses.includes(403);
+          setLiveBanner(tripped ? "ok" : "warn", `Loop test complete [${statuses.join(" → ")}] — ${tripped ? "Circuit Tripped as expected!" : "Check cap/loop settings"}`);
+          await refreshLiveAgent();
+        } catch (err) {
+          setLiveBanner("err", "Network error: " + err.message, "ERROR");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      async function callControlAction(action) {
+        const base = getCleanBaseUrl();
+        const key = elKey.value.trim();
+        if (!base || !key) return;
+        const res = await fetch(`${base}/api/agent/${action}`, {
+          method: "POST",
+          headers: adminHeaders(),
+          body: JSON.stringify({ agent_key: key })
+        });
+        const data = await res.json().catch(() => ({}));
+        document.getElementById("live-m-status").textContent = "HTTP " + res.status;
+        document.getElementById("live-output").textContent = JSON.stringify({ action, http_status: res.status, response: data }, null, 2);
+        if (!res.ok) {
+          setLiveBanner("err", `Action ${action} failed (HTTP ${res.status}): ${data.error || "Check Admin Token"}`);
+        } else {
+          setLiveBanner("ok", `Remote ${action.toUpperCase()} executed for ${key}`);
+          await refreshLiveAgent();
+        }
+      }
+
+      document.getElementById("btn-live-kill").addEventListener("click", () => callControlAction("kill"));
+      document.getElementById("btn-live-resume").addEventListener("click", () => callControlAction("resume"));
+      document.getElementById("btn-live-reset").addEventListener("click", () => callControlAction("reset"));
+
+      document.getElementById("btn-copy-snippet").addEventListener("click", async () => {
+        const txt = document.getElementById("live-snippet").textContent;
+        try {
+          await navigator.clipboard.writeText(txt);
+          const btn = document.getElementById("btn-copy-snippet");
+          const prev = btn.textContent;
+          btn.textContent = t("copied");
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch (_e) {}
+      });
+
+      // Initialize
+      sbState = createInitialSandbox();
+      syncProviderUi();
+      renderSandbox();
+    })();
+  </script>
+</body>
+</html>
